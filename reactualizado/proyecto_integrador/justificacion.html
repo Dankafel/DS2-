@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justificación tipografía y color | Nombre del proyecto</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+
+    .card-panel table tr { border-bottom: 1px solid #555; }
+    .card-panel table.striped > tbody > tr:nth-child(odd) { background-color: #1c1c1c; }
+
+
+    .paleta-barra { border: 2px solid #fff; border-radius: 24px; overflow: hidden; }
+    .paleta-barra .marca { background: #c62828; color: #fff; text-align: center; padding: 2rem 1rem; font-size: 1.2rem; }
+    .paleta-barra .resto { display: flex; flex-wrap: wrap; }
+    .paleta-barra .resto div { flex: 1 1 140px; padding: 2rem 1rem; text-align: center; font-weight: 600; }
+    .paleta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #444; }
+    .paleta-muestra { width: 80px; height: 80px; border-radius: 12px; border: 2px solid #fff; flex: none; }
+    .paleta-nombre { background: #fff; color: #000; padding: .6rem 1rem; border-radius: 8px; min-width: 190px; text-align: center; line-height: 1.4; }
+    .paleta-desc { flex: 1 1 260px; border-left: 3px solid #555; padding-left: 1rem; }
+s
+    .logo-bloque { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+    .logo-bloque img { width: 220px; max-width: 100%; flex: none; }
+    .logo-bloque .logo-texto { flex: 1 1 260px; }
+    .eslogan { font-family: var(--fuente-titulos); font-size: 24px; font-weight: 700; line-height: 1.3; border-left: 4px solid #c62828; padding-left: 1rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
+      <ul class="right">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span>Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span>Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span>Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span>Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span>Contacto</span></a></li>
+        <li class="active"><a href="justificacion.html" class="nav-icon-link" aria-current="page"><i class="material-icons left" aria-hidden="true">palette</i><span>Justificación</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h1 class="white-text">Justificación tipografía y color</h1>
+
+      <div class="card-panel black white-text">
+        <h2>1. Introducción y contexto del proyecto</h2>
+        <p>El presente documento formaliza la selección y justificación de los criterios tipográficos implementados 
+          en la interfaz web del proyecto integrador, enfocado en el desarrollo de un prototipo digital para la 
+          gestión y virtualización de componentes automotrices. La propuesta visual busca equilibrar una estética 
+          profesional, moderna e intuitiva que facilite tanto el uso personal como profesional.</p>
+      </div>
+
+      <div class="card-panel black white-text">
+        <h2>2. Selección tipográfica y jerarquía visual</h2>
+        <p>Se seleccionaron dos familias tipográficas complementarias de Google Fonts:</p>
+        <h3>Tipografía primaria: Montserrat</h3>
+        <ul class="browser-default">
+          <li><b>Pesos:</b> SemiBold (600) y Bold (700).</li>
+          <li><b>Uso:</b> encabezados (H1 a H4), logotipo de la barra de navegación y títulos de tarjetas.</li>
+          <li><b>Justificación:</b> fuente geométrica de líneas firmes y limpias. Aporta identidad técnica e 
+            industrial, alineada con la naturaleza automotriz del sistema, y una jerarquía visual ordenada.</li>
+        </ul>
+        <h3>Tipografía secundaria: Source Sans 3</h3>
+        <ul class="browser-default">
+          <li><b>Pesos:</b> Regular (400) y SemiBold (600).</li>
+          <li><b>Uso:</b> texto de cuerpo, párrafos, etiquetas de formularios, botones y pie de página.</li>
+          <li><b>Justificación:</b> sans-serif humanista optimizada para pantallas. Ofrece buena lectura prolongada y 
+            evita la fatiga visual.</li>
+        </ul>
+      </div>
+
+      <div class="card-panel black white-text">
+        <h2>3. Escala tipográfica implementada</h2>
+        <table class="striped responsive-table">
+          <thead>
+            <tr><th>Nivel</th><th>Etiqueta / clase</th><th>Tipografía</th><th>Tamaño</th><th>Interlineado</th><th>Uso principal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Heading 1</td><td>h1</td><td>Montserrat Bold</td><td>40px</td><td>1.2</td><td>Títulos principales de página</td></tr>
+            <tr><td>Heading 2</td><td>h2</td><td>Montserrat Bold</td><td>32px</td><td>1.25</td><td>Subtítulos de sección</td></tr>
+            <tr><td>Heading 3</td><td>h3, .card-title</td><td>Montserrat Bold</td><td>24px</td><td>1.3</td><td>Títulos de tarjetas y módulos</td></tr>
+            <tr><td>Heading 4</td><td>h4</td><td>Montserrat SemiBold</td><td>20px</td><td>1.35</td><td>Divisiones internas</td></tr>
+            <tr><td>Small (base)</td><td>p, li, input, label</td><td>Source Sans 3 Regular</td><td>16px</td><td>1.6</td><td>Cuerpo de texto y formularios</td></tr>
+            <tr><td>Tiny</td><td>footer p, small</td><td>Source Sans 3 Regular</td><td>14px</td><td>1.4</td><td>Notas al pie y datos institucionales</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-panel black white-text">
+        <h2>4. Evaluación de accesibilidad y percepción visual</h2>
+        <ul class="browser-default">
+          <li><b>Legibilidad y contraste:</b> ambas tipografías tienen una altura de la x amplia y aperturas generosas en caracteres clave, lo que evita confusiones en dispositivos móviles. La combinación de pesos distingue los elementos interactivos del contenido estático.</li>
+          <li><b>Accesibilidad WCAG:</b> el tamaño base de 16px cumple las directrices internacionales de accesibilidad web y permite leer sin hacer zoom.</li>
+          <li><b>Coherencia cromática y formal:</b> la tipografía contrasta bien con la paleta institucional roja (<code>red darken-3</code> de Materialize) y los fondos neutros, y mantiene una interfaz limpia y sin ruido visual.</li>
+        </ul>
+      </div>
+
+      <div class="card-panel black white-text">
+        <h2>5. Paleta de colores</h2>
+
+        <img src="img/coloresgarage.png" class="responsive-img" alt="Paleta de colores">
+
+        <h3>Justificación</h3>
+        <p>Esta paleta de colores fue definida con la naturaleza de un garaje automotriz en mente, teniendo en 
+          cuenta el aspecto de uno físico trasladado a un espacio virtual para recrear esta misma experiencia 
+          en el usuario una vez que este familiarizado con el ambiente digital. El color rojo a parte de asemejarse 
+          a las cajas de herramientas que se utilizan en estos lugares, también refleja velocidad y potencia en este
+          caso, colores como el negro reflejando precisión y fineza ademas del gris siendo el perfecto representante 
+          de los repuestos con los que se manejan diariamente.</p>
+
+        <h3>Organización de la paleta</h3>
+        <div class="paleta-barra">
+          <div class="marca">Marca</div>
+          <div class="resto">
+            <div style="background:#000000; color:#fff;">Texto fuerte</div>
+            <div style="background:#5c5c5c; color:#fff;">Fondo</div>
+            <div style="background:#ffffff; color:#000;">Relleno</div>
+          </div>
+        </div>
+
+        <div class="paleta-fila">
+          <div class="paleta-muestra" style="background:#c62828;"></div>
+          <div class="paleta-nombre"><b>Marca</b><br>Flag Red #C62828<br>HSB: 0, 80, 78</div>
+          <div class="paleta-desc">Se utilizo para elementos de identidad e interacción como la barra de navegación, 
+            los enlaces del menú, el banner y el pie de página. El contraste del texto blanco sobre este color es de 
+            5,6:1.</div>
+        </div>
+
+        <div class="paleta-fila">
+          <div class="paleta-muestra" style="background:#000000;"></div>
+          <div class="paleta-nombre"><b>Texto fuerte</b><br>Black #000000<br>HSB: 0, 0, 0</div>
+          <div class="paleta-desc">Se utilizo para textos como encabezados, cuerpo y etiquetas sobre tarjetas blancas, 
+            y para botones y recuadros que hacen resaltar el texto blanco. El contraste sobre blanco es de 21:1</div>
+        </div>
+
+        <div class="paleta-fila">
+          <div class="paleta-muestra" style="background:#5c5c5c;"></div>
+          <div class="paleta-nombre"><b>Fondo</b><br>Charcoal #5C5C5C<br>HSB: 0, 0, 36</div>
+          <div class="paleta-desc">Se utilizo como fondo general del sitio, evocando el metal de los repuestos. 
+            El texto blanco sobre este color tiene un contraste de 6,6:1.</div>
+        </div>
+
+        <div class="paleta-fila" style="border-bottom:none;">
+          <div class="paleta-muestra" style="background:#ffffff;"></div>
+          <div class="paleta-nombre"><b>Relleno</b><br>White #FFFFFF<br>HSB: 0, 0, 100</div>
+          <div class="paleta-desc">Se utilizo para tarjetas y paneles, y como color del texto sobre fondos oscuros 
+            (rojo, negro y gris). El contraste contra el negro es de 21:1.</div>
+        </div>
+        <h3>Aplicación de la paleta y la tipografía en la interfaz</h3>
+          <img src="img/aplicacionwireframe.png" class="responsive-img" alt="Ejemplo de como se veria el wireframe">
+        <h3>Ejemplos de pruebas de contraste en WebAIM</h3>
+          <img src="img/negro.jpeg" class="responsive-img" alt="Prueba de color negro">
+          <img src="img/rojo.jpeg" class="responsive-img" alt="Prueba de color rojo">
+          <img src="img/gris.jpeg" class="responsive-img" alt="Prueba de color gris">
+          <img src="img/blanco.jpeg" class="responsive-img" alt="Prueba de color blanco">
+      </div>
+
+      <div class="card-panel white black">
+        <h2>6. Logo y eslogan</h2>
+
+        <div class="logo-bloque">
+          <img src="img/logoautomotriz.png" alt="Logo de la aplicacion">
+          <div class="logo-texto">
+            <p class="eslogan">"Tu propio taller, al alcance de tu bolsillo."</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer red darken-3">
+    <div class="container">
+      <p>Grupo</p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

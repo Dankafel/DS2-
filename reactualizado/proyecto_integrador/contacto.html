@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Nombre del proyecto</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
+      <ul class="right">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span>Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span>Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span>Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span>Avances</span></a></li>
+        <li class="active"><a href="contacto.html" class="nav-icon-link" aria-current="page"><i class="material-icons left" aria-hidden="true">mail</i><span>Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span>Justificación</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container">
+    <section>
+      <h1>Contacto</h1>
+      <h1>[Dudas, reclamos y sugerencias]</h1>
+      <form id="form" novalidate>
+        <div class="input-field">
+          <input id="nombre" type="text"><label for="nombre">Nombre</label>
+          <span class="error red-text"></span>
+        </div>
+        <div class="input-field">
+          <input id="correo" type="email"><label for="correo">Correo</label>
+          <span class="error red-text"></span>
+        </div>
+        <div class="input-field">
+          <textarea id="mensaje" class="materialize-textarea"></textarea><label for="mensaje">Mensaje</label>
+          <span class="error red-text"></span>
+        </div>
+        <button class="btn-large black waves-effect" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer red darken-3">
+    <div class="container">
+      <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
