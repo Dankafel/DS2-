@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta name="theme-color" content="#c62828">
+  <meta property="og:title" content="Los Pits - Gestión Automotriz Online">
+  <meta property="og:description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="robots" content="noindex">
+  <title>Panel de administración | Los Pits</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
+      <ul class="right">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span data-i18n="nav.avances">Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span data-i18n="nav.contacto">Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span data-i18n="nav.justificacion">Justificación</span></a></li>
+        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span data-i18n="nav.diapositivas">Diapositivas</span></a></li>
+        <li><a href="wireframe.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">dashboard</i><span data-i18n="nav.wireframe">Wireframe</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container" id="contenido">
+
+  <section>
+    <h1>Panel de administración</h1>
+    <div id="vista-login">
+      <form id="form-login" novalidate>
+        <div class="input-field"><input id="a-usuario" type="text" autocomplete="username"><label for="a-usuario">Usuario</label></div>
+        <div class="input-field"><input id="a-clave" type="password" autocomplete="current-password"><label for="a-clave">Contraseña</label></div>
+        <p id="a-error" class="red-text text-darken-3" role="alert"></p>
+        <button class="btn-large black waves-effect" type="submit">Entrar</button>
+      </form>
+    </div>
+    <div id="vista-panel" hidden>
+      <button type="button" id="a-salir" class="btn-flat"><i class="material-icons left" aria-hidden="true">logout</i>Cerrar sesión</button>
+      <h2>Métricas clave</h2>
+      <div id="a-metricas" class="row" aria-live="polite"></div>
+      <h2>Pedidos</h2>
+      <div class="tabla-scroll"><table class="striped"><caption class="sr-only">Pedidos</caption>
+        <thead><tr><th scope="col">Código</th><th scope="col">Cliente</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col">Cambiar a</th></tr></thead>
+        <tbody id="a-pedidos"></tbody></table></div>
+      <h2>Inventario</h2>
+      <div class="tabla-scroll"><table class="striped"><caption class="sr-only">Inventario</caption>
+        <thead><tr><th scope="col">Referencia</th><th scope="col">Producto</th><th scope="col">Precio (COP)</th><th scope="col">Stock</th><th scope="col">Guardar</th></tr></thead>
+        <tbody id="a-productos"></tbody></table></div>
+      <p id="a-aviso" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer red darken-3">
+    <div class="container">
+      <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
+      <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script><script src="js/admin.js"></script>
+  <script src="js/accesibilidad.js"></script>
+</body>
+</html>

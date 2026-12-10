@@ -1,0 +1,31 @@
+name: CD
+# Entrega: se dispara al crear una etiqueta v* (p. ej. v1.0.0). El job "publicar" usa el
+# entorno "produccion", que en GitHub se configura con aprobación manual obligatoria.
+on:
+  push: { tags: ["v*"] }
+
+permissions: { contents: read, packages: write }
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test && npm run check
+
+  publicar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    environment: produccion          # ← aquí se exige la aprobación de una persona
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Construir y publicar imagen etiquetada con versión y commit
+        run: |
+          IMG=ghcr.io/${{ github.repository_owner }}/los-pits
+          docker build -t $IMG:${{ github.ref_name }} -t $IMG:${{ github.sha }} .
+          docker push $IMG:${{ github.ref_name }}
+          docker push $IMG:${{ github.sha }}

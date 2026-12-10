@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta name="theme-color" content="#c62828">
+  <meta property="og:title" content="Los Pits - Gestión Automotriz Online">
+  <meta property="og:description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Wireframe | Los Pits</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/accesibilidad.css">
+  <link rel="stylesheet" href="css/wireframe.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
+      <ul class="right">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span data-i18n="nav.avances">Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span data-i18n="nav.contacto">Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span data-i18n="nav.justificacion">Justificación</span></a></li>
+        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span data-i18n="nav.diapositivas">Diapositivas</span></a></li>
+        <li class="active"><a href="wireframe.html" class="nav-icon-link" aria-current="page"><i class="material-icons left" aria-hidden="true">dashboard</i><span data-i18n="nav.wireframe">Wireframe</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="contenido" class="container">
+    <section>
+      <h1>Wireframe</h1>
+      <p>Del boceto al prototipo funcional: el catálogo (Pantalla 1), la ficha de producto (Pantalla 2) y el carrito de compra (Pantalla 4) ya están conectados entre sí. Abajo están los bocetos originales y, a continuación, el prototipo con productos de prueba para la sustentación.</p>
+
+      <div class="card-panel black white-text">
+        <h2>Bocetos</h2>
+        <h3>Pantalla 1 (Productos)</h3>
+        <img src="img/boceto_wireframe.png" class="responsive-img" alt="Boceto a mano de la Pantalla 1 (Productos): logo, barra de búsqueda, carrito de compra, categorías Motor, Freno y Suspensión, filtrado por disponibilidad y material, cuadrícula de productos con botón Ver detalle y paginación entre la página 1 y la página 2">
+        <p>Define el logo, la barra de búsqueda y el carrito en la parte superior; a la izquierda las categorías y los filtros; en el centro la cuadrícula de productos con su botón de detalle; y abajo la paginación.</p>
+        <h3>Pantalla 2 (Ficha de producto)</h3>
+        <img src="img/boceto_pantalla2.png" class="responsive-img" alt="Boceto a mano de la Pantalla 2 (Ficha de producto): imagen del producto, nombre, número de referencia, precio, marca, material, disponibilidad, tiempo de entrega, cantidad y botón Agregar al carrito">
+        <p>Muestra la imagen del producto y sus datos (nombre, número de referencia, precio, marca, material, disponibilidad y tiempo de entrega), con el campo de cantidad y el botón para agregar al carrito.</p>
+        <h3>Pantalla 4 (Carrito de compra)</h3>
+        <img src="img/boceto_pantalla4.png" class="responsive-img" alt="Boceto a mano de la Pantalla 4 (Carrito de compra): número de productos, lista de productos con imagen, nombre, referencia, cantidad y precio, total y botón Finalizar pedido">
+        <p>Lista cada producto del carrito con su imagen, nombre, referencia, cantidad y precio, e indica el número de productos, el total y el botón para finalizar el pedido.</p>
+      </div>
+
+      <h2>Prototipo funcional</h2>
+      <p>Prueba el flujo completo: busca y filtra productos (incluido el filtro por proveedor), abre una ficha, agrega al carrito, cambia cantidades y finaliza el pedido. El botón de abajo muestra la aplicación con dimensiones de celular.</p>
+
+      <div class="wf-barra">
+        <button type="button" id="btn-celular" class="btn black waves-effect" aria-pressed="false">
+          <i class="material-icons left" aria-hidden="true">smartphone</i><span id="btn-celular-txt">Ver como celular</span>
+        </button>
+        <span class="wf-medida" id="wf-medida" aria-live="polite">Vista de escritorio</span>
+      </div>
+
+      <div class="wf-escenario" id="escenario">
+        <div class="wf-dispositivo" id="dispositivo">
+          <div class="wf-app card-panel wf" id="app">
+
+            <header class="wf-top">
+              <button type="button" class="wf-logo-btn" data-ir="1" aria-label="Ir al catálogo de productos"><img class="wf-logo circle" src="img/logoautomotriz.png" alt="Logo Los Pits"></button>
+              <input type="search" id="buscar" class="browser-default wf-buscar" placeholder="Buscar..." aria-label="Buscar productos">
+              <button type="button" id="btn-carrito" class="btn black wf-carrito waves-effect" data-ir="4" aria-label="Carrito de compra, 0 productos"><i class="material-icons left" aria-hidden="true">shopping_cart</i><span class="badge-n" id="carrito-n">0</span></button>
+            </header>
+
+            <!-- Pantalla 1: Productos -->
+            <section id="pantalla-1" class="wf-pantalla" aria-labelledby="p1-titulo">
+              <p class="wf-etiqueta">Pantalla 1: Productos</p>
+              <h2 id="p1-titulo" class="wf-h" tabindex="-1">Catálogo de productos</h2>
+              <button type="button" id="btn-filtros" class="btn-flat wf-filtros-btn" aria-expanded="false" aria-controls="filtros"><i class="material-icons left" aria-hidden="true">tune</i>Filtros</button>
+              <div class="wf-cuerpo">
+                <aside class="wf-lateral" id="filtros" aria-label="Filtros de productos">
+                  <div class="caja">
+                    <h3>Categoría</h3>
+                    <label><input type="checkbox" class="filled-in f-categoria" value="Motor"><span>Motor</span></label>
+                    <label><input type="checkbox" class="filled-in f-categoria" value="Freno"><span>Freno</span></label>
+                    <label><input type="checkbox" class="filled-in f-categoria" value="Suspensión"><span>Suspensión</span></label>
+                  </div>
+                  <div class="caja">
+                    <h3>Proveedor</h3>
+                    <div id="f-proveedores"></div>
+                  </div>
+                  <div class="caja">
+                    <h3>Filtrado</h3>
+                    <label><input type="checkbox" class="filled-in" id="f-disponible"><span>Disponibilidad</span></label>
+                    <label for="f-material">Material:</label>
+                    <select id="f-material" class="browser-default"><option value="">Todos</option><option value="Acero">Acero</option><option value="Aluminio">Aluminio</option><option value="Caucho">Caucho</option><option value="Cerámica">Cerámica</option><option value="Hierro fundido">Hierro fundido</option></select>
+                  </div>
+                  <button type="button" id="f-limpiar" class="btn-flat wf-limpiar"><i class="material-icons left" aria-hidden="true">clear_all</i>Limpiar filtros</button>
+                </aside>
+                <div class="wf-principal">
+                  <p id="resultados" aria-live="polite"></p>
+                  <div class="wf-grilla" id="grilla"></div>
+                  <nav class="wf-paginacion" aria-label="Paginación de productos">
+                    <button type="button" id="pag-prev" class="btn black waves-effect"><i class="material-icons left" aria-hidden="true">arrow_back</i><span>Pág. 1</span></button>
+                    <span class="actual" id="pag-actual">Página 1 de 2</span>
+                    <button type="button" id="pag-next" class="btn black waves-effect"><span>Pág. 2</span><i class="material-icons right" aria-hidden="true">arrow_forward</i></button>
+                  </nav>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pantalla 2: Ficha de producto -->
+            <section id="pantalla-2" class="wf-pantalla" aria-labelledby="p2-titulo" hidden>
+              <p class="wf-etiqueta">Pantalla 2: Ficha de producto</p>
+              <button type="button" class="btn-flat wf-volver" data-ir="1"><i class="material-icons left" aria-hidden="true">arrow_back</i>Volver al catálogo</button>
+              <div class="wf-ficha">
+                <div class="wf-ficha-img"><img id="f-img" src="img/productos/bujia.svg" alt=""></div>
+                <div class="wf-ficha-datos">
+                  <h2 id="p2-titulo" class="wf-h" tabindex="-1"></h2>
+                  <p class="wf-precio" id="f-precio"></p>
+                  <p class="wf-nota" id="f-usd" aria-label="Precio aproximado en dólares"></p>
+                  <dl class="wf-dl">
+                    <div><dt>Nº Ref.</dt><dd id="f-ref"></dd></div>
+                    <div><dt>Marca</dt><dd id="f-marca"></dd></div>
+                    <div><dt>Material</dt><dd id="f-material-txt"></dd></div>
+                    <div><dt>Proveedor</dt><dd id="f-proveedor"></dd></div>
+                    <div><dt>Disponibilidad</dt><dd id="f-disp"></dd></div>
+                    <div><dt>Tiempo de entrega</dt><dd id="f-entrega"></dd></div>
+                  </dl>
+                  <p id="f-desc"></p>
+                  <div class="wf-cant">
+                    <label for="f-cant">Cant.</label>
+                    <button type="button" class="btn-flat wf-paso" id="f-menos" aria-label="Disminuir cantidad"><i class="material-icons" aria-hidden="true">remove</i></button>
+                    <input type="number" id="f-cant" class="browser-default" value="1" min="1" max="99" inputmode="numeric">
+                    <button type="button" class="btn-flat wf-paso" id="f-mas" aria-label="Aumentar cantidad"><i class="material-icons" aria-hidden="true">add</i></button>
+                  </div>
+                  <button type="button" id="f-agregar" class="btn black waves-effect"><i class="material-icons left" aria-hidden="true">add_shopping_cart</i>Agregar al carrito</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pantalla 4: Carrito de compra -->
+            <section id="pantalla-4" class="wf-pantalla" aria-labelledby="p4-titulo" hidden>
+              <p class="wf-etiqueta">Pantalla 4: Carrito de compra</p>
+              <button type="button" class="btn-flat wf-volver" data-ir="1"><i class="material-icons left" aria-hidden="true">arrow_back</i>Seguir comprando</button>
+              <h2 id="p4-titulo" class="wf-h" tabindex="-1">Carrito de compra</h2>
+              <div id="c-contenido">
+                <p>Nº de productos: <strong id="c-n">0</strong></p>
+                <div id="c-lista"></div>
+                <form id="c-datos" class="wf-datos" novalidate>
+                  <div class="input-field"><input id="c-cliente" type="text" autocomplete="name" maxlength="80"><label for="c-cliente">Nombre completo</label></div>
+                  <div class="input-field"><input id="c-correo" type="email" autocomplete="email" maxlength="120"><label for="c-correo">Correo para el seguimiento</label></div>
+                </form>
+                <div id="c-errores" class="wf-errores red-text text-darken-3" role="alert" tabindex="-1" hidden></div>
+                <div class="wf-pie-carrito">
+                  <button type="button" id="c-finalizar" class="btn black waves-effect">Finalizar pedido</button>
+                  <p class="wf-total">Total: <strong id="c-total">$0</strong></p>
+                </div>
+                <button type="button" id="c-vaciar" class="btn-flat wf-limpiar"><i class="material-icons left" aria-hidden="true">delete_sweep</i>Vaciar carrito</button>
+              </div>
+              <div id="c-ok" class="wf-ok" hidden>
+                <i class="material-icons" aria-hidden="true">check_circle</i>
+                <h3 id="c-ok-titulo" tabindex="-1">Pedido registrado</h3>
+                <p id="c-ok-texto"></p>
+                <p class="wf-nota">Pedido guardado en el sistema. Aún no se realiza ningún cobro en línea: el taller te contactará para confirmar el pago.</p>
+                <a id="c-seguir" class="btn-flat" href="pedido.html">Ver el estado de mi pedido</a>
+                <button type="button" class="btn black waves-effect" data-ir="1">Volver al catálogo</button>
+              </div>
+            </section>
+
+            <div class="wf-aviso-caja"><div class="wf-aviso" id="wf-aviso" role="status"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer red darken-3">
+    <div class="container">
+      <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
+      <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/wireframe.js"></script>
+  <script src="js/accesibilidad.js"></script>
+</body>
+</html>

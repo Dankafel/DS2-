@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta name="theme-color" content="#c62828">
+  <meta property="og:title" content="Los Pits - Gestión Automotriz Online">
+  <meta property="og:description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Investigación y diseño | Los Pits</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
+      <ul class="right">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span data-i18n="nav.avances">Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span data-i18n="nav.contacto">Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span data-i18n="nav.justificacion">Justificación</span></a></li>
+        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span data-i18n="nav.diapositivas">Diapositivas</span></a></li>
+        <li><a href="wireframe.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">dashboard</i><span data-i18n="nav.wireframe">Wireframe</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container" id="contenido">
+
+  <section>
+    <h1>Investigación de usuarios</h1>
+    <p>Esta página documenta cómo se entendió el problema antes de diseñar. Los resultados reales de encuestas, entrevistas y pruebas se pegan en las celdas marcadas.</p>
+    <h2>Problema y usuario</h2>
+    <p>Quienes arreglan o mantienen un vehículo pierden tiempo y dinero consultando repuestos por WhatsApp o en persona, sin comparar precios ni conocer disponibilidad. La plataforma permite consultar un catálogo con stock real, pedir sin errores y seguir el estado del pedido.</p>
+    <h2>Técnicas usadas</h2>
+    <table class="striped"><thead><tr><th scope="col">Técnica</th><th scope="col">Participantes</th><th scope="col">Hallazgo principal</th></tr></thead><tbody>
+      <tr><td>Encuesta</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr>
+      <tr><td>Entrevistas</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr>
+    </tbody></table>
+    <h2>Análisis de competencia</h2>
+    <p>Hipótesis iniciales para contrastar con la revisión real de cada alternativa (se debe probar cada una y anotar fortalezas y debilidades observadas):</p>
+    <div class="tabla-scroll"><table class="striped"><thead><tr><th scope="col">Alternativa</th><th scope="col">Fortaleza a verificar</th><th scope="col">Debilidad a verificar</th><th scope="col">Oportunidad para Los Pits</th></tr></thead><tbody>
+      <tr><td>Marketplaces generales (p. ej. Mercado Libre)</td><td>Mucho catálogo y alcance</td><td>Poco filtro por compatibilidad; precio y stock de terceros</td><td>Catálogo enfocado y filtros por categoría, proveedor y material</td></tr>
+      <tr><td>Tiendas de autopartes en línea</td><td>Catálogo especializado</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td>Seguimiento de pedido y comparación por proveedor</td></tr>
+      <tr><td>WhatsApp y catálogos PDF de proveedores</td><td>Trato directo, rapidez</td><td>Sin stock en tiempo real, compras duplicadas, facturas sueltas</td><td>Un solo lugar con pedidos y estados</td></tr>
+    </tbody></table></div>
+    <h2>Personas (4) — hipótesis a validar con las entrevistas</h2>
+    <div class="row">
+      <div class="col s12 m6"><div class="card-panel"><h3>Carlos, dueño de taller</h3><p><strong>Necesidad:</strong> comprar rápido a varios proveedores sin perder la trazabilidad.<br><strong>Escenario:</strong> un cliente espera el carro; busca pastillas de freno, ve disponibilidad y tiempo de entrega y hace el pedido desde el celular.<br><strong>Valor:</strong> ahorro de tiempo y menos errores.</p></div></div>
+      <div class="col s12 m6"><div class="card-panel"><h3>Marta, jefa de compras de un taller</h3><p><strong>Necesidad:</strong> comparar precios por proveedor y controlar el estado de los pedidos.<br><strong>Escenario:</strong> filtra por proveedor, compara y consulta con código y correo si el pedido fue confirmado.<br><strong>Valor:</strong> control y ahorro.</p></div></div>
+      <div class="col s12 m6"><div class="card-panel"><h3>Andrés, propietario de un vehículo particular</h3><p><strong>Necesidad:</strong> entender qué repuesto necesita y cuánto cuesta, sin conocimientos técnicos.<br><strong>Escenario:</strong> lee la ficha con descripción clara y precio también en dólares, y recibe aviso cuando su pedido cambia de estado.<br><strong>Valor:</strong> confianza y claridad.</p></div></div>
+      <div class="col s12 m6"><div class="card-panel"><h3>Laura, administradora de la plataforma</h3><p><strong>Necesidad:</strong> mantener inventario al día y ver métricas.<br><strong>Escenario:</strong> entra al panel, confirma pedidos, ajusta stock y revisa cancelaciones.<br><strong>Valor:</strong> operación ordenada.</p></div></div>
+    </div>
+    <h2>Arquitectura de información (sitemap)</h2>
+    <ul class="browser-default">
+      <li>Inicio</li><li>Catálogo y compra (wireframe.html): Catálogo → Ficha de producto → Carrito → Pedido registrado</li>
+      <li>Mi pedido (pedido.html): consulta por código y correo, notificaciones</li>
+      <li>Panel de administración (admin.html): Métricas · Pedidos · Inventario</li>
+      <li>Institucional: Nosotros · Objetivos · Avances · Justificación (guía de estilo) · Diapositivas · Contacto</li>
+      <li>Investigación y diseño (esta página) · Estrategia</li>
+    </ul>
+    <h2>Pruebas de usabilidad (mínimo 5 usuarios)</h2>
+    <p>Tarea: «encuentra unas pastillas de freno de un proveedor concreto, agrégalas al carrito y finaliza el pedido».</p>
+    <div class="tabla-scroll"><table class="striped"><thead><tr><th scope="col">Usuario</th><th scope="col">¿Completó la tarea?</th><th scope="col">Tiempo</th><th scope="col">Problemas observados</th><th scope="col">Ajuste hecho</th></tr></thead><tbody>
+      <tr><td>U1</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr><tr><td>U2</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr><tr><td>U3</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr><tr><td>U4</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr><tr><td>U5</td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td><td><span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></td></tr>
+    </tbody></table></div>
+    <p>Adjunta aquí las fotografías o capturas de las pruebas.</p>
+    <h2>Accesibilidad e inclusión</h2>
+    <p>El sitio incluye barra de accesibilidad (tamaño de texto, contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. Pendiente documentar la revisión con una herramienta (por ejemplo Lighthouse o WAVE): <span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></p>
+  </section>
+</main>
+
+<footer class="page-footer red darken-3">
+    <div class="container">
+      <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
+      <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/accesibilidad.js"></script>
+</body>
+</html>

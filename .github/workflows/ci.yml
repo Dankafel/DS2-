@@ -1,0 +1,27 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+
+jobs:
+  construir-y-probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pruebas automáticas (si una falla, el flujo falla)
+        run: npm test
+      - name: Control de calidad (secretos, pruebas deshabilitadas, reglas sin pruebas)
+        run: npm run check
+      - name: Construir artefacto
+        run: npm run build
+        env: { GIT_COMMIT: "${{ github.sha }}" }
+      - name: Publicar artefacto identificable por commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: los-pits-${{ github.sha }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+      - name: Construir imagen Docker (verifica que el contenedor se arma)
+        run: docker build -t lospits:${{ github.sha }} .

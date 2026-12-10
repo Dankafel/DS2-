@@ -1,0 +1,2 @@
+{ "name": "Los Pits - Gestión Automotriz Online", "short_name": "Los Pits", "lang": "es-CO", "start_url": "index.html", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#c62828", "icons": [ { "src": "img/logoautomotriz.png", "sizes": "any", "type": "image/png" } ] }

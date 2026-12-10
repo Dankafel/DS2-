@@ -1,0 +1,190 @@
+/* style.css: fondo, márgenes, color de texto y tipografía */
+:root {
+  --fondo: #5c5c5c;
+  --color-texto: #ffffff;
+  --margen-seccion: 3rem;
+  --fuente-titulos: 'Montserrat', sans-serif;
+  --fuente-texto: 'Source Sans 3', sans-serif;
+}
+
+html { font-size: 16px; }
+body {
+  background: var(--fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.6;
+}
+section { padding: var(--margen-seccion) 0; }
+
+/* El texto dentro de tarjetas blancas se queda oscuro para que se lea */
+.card, .card-panel { color: #212121; }
+
+/* Escala tipográfica */
+h1, h2, h3, h4, .card-title, .brand-logo { font-family: var(--fuente-titulos); }
+h1 { font-size: 40px; line-height: 1.2;  font-weight: 700; }
+h2 { font-size: 32px; line-height: 1.25; font-weight: 700; }
+h3, .card-title { font-size: 24px; line-height: 1.3; font-weight: 700; }
+h4 { font-size: 20px; line-height: 1.35; font-weight: 600; }
+p, li, input, label { font-size: 16px; line-height: 1.6; }
+footer p, small { font-size: 14px; line-height: 1.4; }
+
+/* Links de las tarjetas (Ver detalle / Destacar): Materialize los pone amarillo-naranja, aquí van en rojo de la marca */
+.card .card-action a:not(.btn):not(.btn-large):not(.btn-small):not(.btn-large):not(.btn-floating) { color: #c62828; }
+.card .card-action a:not(.btn):not(.btn-large):not(.btn-small):not(.btn-large):not(.btn-floating):hover { color: #8e0000; }
+
+/* Logo dentro de la barra roja */
+nav .brand-logo img { height: 48px; margin-top: 8px; vertical-align: top; }
+/* Nombre al lado del logo */
+nav .brand-logo .brand-nombre { margin-left: 10px; font-weight: 700; font-size: 28px; }
+
+/* El line-height de "li" (1.6) subía los links del menú; se devuelve a la altura de la barra */
+nav ul li { line-height: 64px; }
+
+/* Descripción desplegada de los objetivos: fondo blanco para que se lea el texto oscuro */
+.collapsible-header, .collapsible-body { background: #fff; color: #212121; }
+
+/* Íconos representativos en enlaces de navegación y accesibilidad de foco */
+nav ul li a.nav-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav ul li a.nav-icon-link i.material-icons {
+  height: auto;
+  line-height: 1;
+  margin-right: 0;
+  font-size: 20px;
+}
+
+nav a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Ajuste ligero de espaciado en la barra para acomodar todas las secciones */
+nav ul li a.nav-icon-link {
+  padding: 0 10px;
+}
+
+/* Contenedor responsivo 16:9 para las diapositivas de Google Slides */
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #212121;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.slides-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.slides-actions {
+  margin-top: 1.5rem;
+}
+
+/* Listas con ícono (página de diapositivas) */
+.lista-iconos { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.lista-iconos li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.lista-iconos .material-icons { flex: none; color: #ff8a80; margin-top: 2px; }
+.card-panel h2 .material-icons.left { font-size: 36px; margin-right: 12px; color: #ff8a80; }
+
+
+/* =========================================================
+   Suavizado visual: esquinas redondeadas y sombras suaves.
+   No cambia la paleta ni la tipografía documentadas en
+   justificacion.html; solo reduce los bordes cuadriculares.
+   ========================================================= */
+:root {
+  --radio-sm: 12px;
+  --radio: 20px;
+  --radio-lg: 28px;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --sombra-suave: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* Barra de navegación: base redondeada y links en forma de píldora */
+nav {
+  border-radius: 0 0 var(--radio) var(--radio);
+  box-shadow: var(--sombra-suave);
+}
+nav ul li a.nav-icon-link {
+  height: 40px;
+  line-height: 40px;
+  margin: 12px 0;
+  border-radius: 999px;
+  transition: background-color .2s ease;
+}
+/* Más ancho útil para que el logo no se superponga con los 8 enlaces */
+nav .nav-wrapper.container { width: 94%; max-width: 1400px; }
+nav ul li.active { background-color: transparent; }
+nav ul li.active a.nav-icon-link { background-color: rgba(0, 0, 0, 0.22); }
+nav ul a.nav-icon-link:hover { background-color: rgba(0, 0, 0, 0.14); }
+
+/* Pie de página */
+.page-footer {
+  margin-top: 2rem;
+  border-radius: var(--radio) var(--radio) 0 0;
+}
+
+/* Banner de inicio: tarjeta redondeada en lugar de franja de borde a borde */
+main > section.red {
+  width: min(1140px, calc(100% - 2.5rem));
+  margin: 2rem auto;
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+/* Tarjetas y paneles */
+.card, .card-panel {
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.card { overflow: hidden; }
+.card-panel { padding: 28px 32px; margin: 0 0 1.5rem; }
+
+/* Botones en forma de píldora */
+.btn, .btn-large, .btn-small, .btn-flat { border-radius: 999px; }
+
+/* Objetivos: cada ítem es una tarjeta redondeada separada */
+.collapsible { border: 0; box-shadow: none; }
+.collapsible > li {
+  margin-bottom: 14px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+}
+.collapsible-header { border-bottom: 0; padding: 1.1rem 1.4rem; font-weight: 600; }
+.collapsible-body { border-bottom: 0; }
+
+/* Ventanas modales (detalle y carrito) */
+.modal { border-radius: var(--radio); }
+.modal .modal-footer { border-radius: 0 0 var(--radio) var(--radio); }
+
+/* Imágenes y diapositivas */
+main img.responsive-img:not(.circle) { border-radius: var(--radio-sm); }
+.slides-wrapper { border-radius: var(--radio); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabla-scroll { overflow-x: auto; }
+.tabla-scroll input { margin: 0; min-width: 80px; }
+.metrica { background: #fff; border-left: 6px solid #b71c1c; padding: 12px 16px; margin-bottom: 12px; }
+.metrica strong { display: block; font-size: 1.6rem; }
+.pendiente-dato { background: #fff8e1; border: 1px dashed #f9a825; padding: 2px 6px; }
+
+.saltar { position: absolute; left: -999px; top: 0; background: #000; color: #fff; padding: 8px 12px; z-index: 1000; }
+.saltar:focus { left: 8px; }
