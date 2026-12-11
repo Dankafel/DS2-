@@ -1,0 +1,11 @@
+services:
+  lospits:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env          # crea .env a partir de .env.example
+    environment:
+      APP_VERSION: "1.0.0"
+    volumes:
+      - lospits-datos:/app/data
+volumes:
+  lospits-datos:

@@ -1,0 +1,37 @@
+# Requisito → evidencia (y qué falta por hacer)
+
+## Desarrollo de Software II
+| Requisito | Evidencia | Estado |
+|---|---|---|
+| Recorrido principal, 2 tipos de información relacionados | catálogo→carrito→pedido; `productos`↔`pedidos` | Hecho |
+| Registrar, consultar y editar | POST/GET pedidos; PATCH producto/estado en panel | Hecho |
+| ≥ 2 reglas de negocio | stock y transiciones de estado | Hecho |
+| Mensajes comprensibles | `reglas.js`, mostrados en carrito/panel | Hecho |
+| Persistencia | SQLite + volumen Docker | Hecho |
+| Decisiones y riesgos | `docs/DECISIONES.md` | Hecho |
+| Pruebas incl. integración | `tests/` (37) | Hecho |
+| CI con artefacto y control de calidad | `ci.yml`, `control-calidad.js` | Hecho (falta ejecutarlo en su repositorio de GitHub) |
+| Docker | `Dockerfile`, compose | Hecho (probar `docker build` en su máquina) |
+| Entrega continua, salud y logs | `cd.yml`, `/health`, logs JSON | Hecho (configurar entorno `produccion` con aprobadores) |
+| Git: ramas, commits, PR con revisión, participación de todos | `docs/GIT.md`, plantilla de PR | **Pendiente: hacerlo en GitHub** |
+| Propuesta (12 nov) y sustentación | — | Responsabilidad del equipo |
+
+## Proyecto Integrador I
+| Requisito | Evidencia | Estado |
+|---|---|---|
+| Problema y usuarios, objetivos | `index/objetivos/nosotros.html` | Hecho |
+| Investigación de usuarios, competencia, personas (4), sitemap | `investigacion.html` | Estructura hecha; **completar datos reales** |
+| Wireframes | `wireframe.html` (bocetos) | Hecho |
+| Prototipo interactivo en Figma/Adobe XD | — | **Pendiente: enlace de Figma** |
+| Pruebas de usabilidad con ≥ 5 usuarios | tabla en `investigacion.html` | **Pendiente: datos y fotos** |
+| Accesibilidad | `accesibilidad.css/js`, etiquetas, saltar al contenido, roles | Hecho (falta informe Lighthouse/WAVE) |
+| HTML/CSS/JS responsivo | todo el sitio | Hecho |
+| Pruebas funcionales y de rendimiento | `npm test`; medir con Lighthouse y documentar | Funcional hecho; **rendimiento por documentar** |
+| Guía de estilo | `justificacion.html` | Existente |
+| Marketing, sostenibilidad, monetización, métricas (≥3), ágil | `estrategia.html` | Hecho (agregar enlace del tablero) |
+| Seguridad básica | sesión firmada, límite de intentos, cabeceras, escape XSS, sin secretos | Hecho |
+| Gestión de usuarios y panel con métricas | `admin.html` (un administrador) | Hecho (básico) |
+| i18n | botón ES/EN en el pie | Hecho (menú y pie) |
+| SEO | meta, `sitemap.xml`, `robots.txt` (cambiar `EJEMPLO.com`) | Hecho |
+| API externa | tasa de cambio | Hecho |
+| Notificaciones push | notificaciones del navegador al cambiar el estado | Parcial: Web Push real requiere claves VAPID |
