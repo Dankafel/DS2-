@@ -11,6 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <title>Justificación tipografía y color | Los Pits</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -35,13 +37,15 @@ s
     .logo-bloque .logo-texto { flex: 1 1 260px; }
     .eslogan { font-family: var(--fuente-titulos); font-size: 24px; font-weight: 700; line-height: 1.3; border-left: 4px solid #c62828; padding-left: 1rem; margin: 1rem 0; }
   </style>
+  <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <nav class="red darken-3">
     <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
-      <ul class="right">
+      <a href="index.html" class="brand-logo"><img src="img/logoautomotriz.webp" alt="Logo Gestión Automotriz Online" width="48" height="48"></a>
+      <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación" aria-controls="menu-movil" aria-expanded="false"><i class="material-icons" aria-hidden="true">menu</i></a>
+      <ul class="right hide-on-med-and-down" id="menu-principal">
         <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
         <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
         <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
@@ -114,7 +118,7 @@ s
       <div class="card-panel black white-text">
         <h2>5. Paleta de colores</h2>
 
-        <img src="img/coloresgarage.png" class="responsive-img" alt="Paleta de colores">
+        <img width="880" height="416" loading="lazy" decoding="async" src="img/coloresgarage.webp" class="responsive-img" alt="Paleta de colores">
 
         <h3>Justificación</h3>
         <p>Esta paleta de colores fue definida con la naturaleza de un garaje automotriz en mente, teniendo en 
@@ -163,19 +167,19 @@ s
             (rojo, negro y gris). El contraste contra el negro es de 21:1.</div>
         </div>
         <h3>Aplicación de la paleta y la tipografía en la interfaz</h3>
-          <img src="img/aplicacionwireframe.png" class="responsive-img" alt="Ejemplo de como se veria el wireframe">
+          <img width="1000" height="570" loading="lazy" decoding="async" src="img/aplicacionwireframe.webp" class="responsive-img" alt="Ejemplo de como se veria el wireframe">
         <h3>Ejemplos de pruebas de contraste en WebAIM</h3>
-          <img src="img/negro.jpeg" class="responsive-img" alt="Prueba de color negro">
-          <img src="img/rojo.jpeg" class="responsive-img" alt="Prueba de color rojo">
-          <img src="img/gris.jpeg" class="responsive-img" alt="Prueba de color gris">
-          <img src="img/blanco.jpeg" class="responsive-img" alt="Prueba de color blanco">
+          <img width="557" height="597" loading="lazy" decoding="async" src="img/negro.webp" class="responsive-img" alt="Prueba de color negro">
+          <img width="567" height="596" loading="lazy" decoding="async" src="img/rojo.webp" class="responsive-img" alt="Prueba de color rojo">
+          <img width="584" height="597" loading="lazy" decoding="async" src="img/gris.webp" class="responsive-img" alt="Prueba de color gris">
+          <img width="548" height="597" loading="lazy" decoding="async" src="img/blanco.webp" class="responsive-img" alt="Prueba de color blanco">
       </div>
 
       <div class="card-panel white black">
         <h2>6. Logo y eslogan</h2>
 
         <div class="logo-bloque">
-          <img src="img/logoautomotriz.png" alt="Logo de la aplicacion">
+          <img src="img/logoautomotriz.webp" alt="Logo de la aplicacion" width="220" height="222" loading="lazy" decoding="async">
           <div class="logo-texto">
             <p class="eslogan">"Tu propio taller, al alcance de tu bolsillo."</p>
           </div>

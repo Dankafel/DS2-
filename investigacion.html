@@ -11,17 +11,21 @@
   <link rel="manifest" href="manifest.webmanifest">
   <title>Investigación y diseño | Los Pits</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/accesibilidad.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <nav class="red darken-3">
     <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Gestión Automotriz Online"></a>
-      <ul class="right">
+      <a href="index.html" class="brand-logo"><img src="img/logoautomotriz.webp" alt="Logo Gestión Automotriz Online" width="48" height="48"></a>
+      <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación" aria-controls="menu-movil" aria-expanded="false"><i class="material-icons" aria-hidden="true">menu</i></a>
+      <ul class="right hide-on-med-and-down" id="menu-principal">
         <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
         <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
         <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
@@ -74,7 +78,7 @@
     </tbody></table></div>
     <p>Adjunta aquí las fotografías o capturas de las pruebas.</p>
     <h2>Accesibilidad e inclusión</h2>
-    <p>El sitio incluye barra de accesibilidad (tamaño de texto, contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. Pendiente documentar la revisión con una herramienta (por ejemplo Lighthouse o WAVE): <span class="pendiente-dato">[COMPLETAR con los datos reales del equipo]</span></p>
+    <p>El sitio incluye barra de accesibilidad (tamaño de texto, contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. Revisión con <strong>Lighthouse</strong> (modo celular, mediana de 3 corridas): accesibilidad entre 95 y 100 en las seis páginas principales, buenas prácticas 100, SEO 100 y rendimiento entre 93 y 98 después de optimizar imágenes y fuentes. Quedan por corregir algunos contrastes de color. Detalle y reportes en <code>docs/RENDIMIENTO.md</code> y <code>docs/lighthouse/</code>.</p>
   </section>
 </main>
 
