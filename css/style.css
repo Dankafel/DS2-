@@ -188,3 +188,8 @@ main img.responsive-img:not(.circle) { border-radius: var(--radio-sm); }
 
 .saltar { position: absolute; left: -999px; top: 0; background: #000; color: #fff; padding: 8px 12px; z-index: 1000; }
 .saltar:focus { left: 8px; }
+
+/* Rendimiento (CLS): mientras carga la fuente de íconos, cada ícono se mostraría como su
+   nombre en texto ("trending_up") y ocuparía más espacio; al llegar la fuente todo "saltaba".
+   Se reserva el ancho final del ícono desde el principio. */
+.material-icons { width: 1em; overflow: hidden; }
