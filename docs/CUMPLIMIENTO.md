@@ -9,7 +9,7 @@
 | Mensajes comprensibles | `reglas.js`, mostrados en carrito/panel | Hecho |
 | Persistencia | SQLite + volumen Docker | Hecho |
 | Decisiones y riesgos | `docs/DECISIONES.md` | Hecho |
-| Pruebas incl. integración | `tests/` (37) | Hecho |
+| Pruebas incl. integración | `tests/` (38) | Hecho |
 | CI con artefacto y control de calidad | `ci.yml`, `control-calidad.js` | Hecho (falta ejecutarlo en su repositorio de GitHub) |
 | Docker | `Dockerfile`, compose | Hecho (probar `docker build` en su máquina) |
 | Entrega continua, salud y logs | `cd.yml`, `/health`, logs JSON | Hecho (configurar entorno `produccion` con aprobadores) |
