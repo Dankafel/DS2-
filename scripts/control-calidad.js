@@ -5,6 +5,7 @@
 //  R3. Una regla de negocio exportada no aparece nombrada en ninguna prueba.
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const RAIZ = path.join(__dirname, '..');
 const IGNORAR = new Set(['node_modules', '.git', 'dist', 'data', 'img']);
 const errores = [];
@@ -16,7 +17,24 @@ function archivos(dir) {
     return e.isDirectory() ? archivos(p) : [p];
   });
 }
-const todos = archivos(RAIZ).filter((f) => /\.(js|json|yml|yaml|md|html|env.*)$/.test(f) || /\.env/.test(f));
+
+// Solo se revisa lo que puede llegar al repositorio: archivos ya versionados y archivos
+// nuevos que .gitignore no excluye. Así un .env local (ignorado, como indica el README)
+// no hace fallar el control, pero un .env que se intente subir sí.
+function archivosDelRepositorio() {
+  try {
+    const salida = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: RAIZ, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return salida.split('\0').filter(Boolean)
+      .filter((f) => !f.split('/').some((parte) => IGNORAR.has(parte)))
+      .map((f) => path.join(RAIZ, f))
+      .filter((f) => fs.existsSync(f));
+  } catch {
+    // Sin git (p. ej. código copiado sin historial): se recorre la carpeta y se omite el .env local.
+    return archivos(RAIZ).filter((f) => path.basename(f) !== '.env');
+  }
+}
+const candidatos = archivosDelRepositorio();
+const todos = candidatos.filter((f) => /\.(js|json|yml|yaml|md|html|env.*)$/.test(f) || /\.env/.test(f));
 const rel = (f) => path.relative(RAIZ, f);
 
 // R1
@@ -26,7 +44,7 @@ for (const f of todos) {
   const t = fs.readFileSync(f, 'utf8');
   if (PATRONES.some((p) => p.test(t))) errores.push(`R1 posible secreto en ${rel(f)}`);
 }
-if (fs.existsSync(path.join(RAIZ, '.env'))) errores.push('R1 existe un archivo .env en el repositorio; debe estar en .gitignore y no subirse.');
+if (candidatos.some((f) => path.basename(f) === '.env')) errores.push('R1 hay un archivo .env que se subiría al repositorio; debe estar en .gitignore y no subirse.');
 
 // R2
 const pruebas = archivos(path.join(RAIZ, 'tests')).filter((f) => f.endsWith('.test.js'));
