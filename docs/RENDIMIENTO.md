@@ -44,5 +44,5 @@ El formato WebP lo muestran todos los navegadores actuales (Chrome, Edge, Firefo
    - `pedido.html`: las etiquetas «Código del pedido» y «Correo» son gris claro sobre gris (#9e9e9e sobre #5c5c5c, contraste 2,5:1; se necesita 4,5:1).
    - `wireframe.html`: el número de página actual es blanco sobre rosa (#ee6e73, 2,95:1).
    - `investigacion.html`: las celdas de tabla gris claro y las marcas `[COMPLETAR]`.
-2. **Menú en celular**: los 8 enlaces ocupan 3 renglones y solo el primero queda dentro de la barra roja. Conviene un menú desplegable (*sidenav* de Materialize).
+2. ~~**Menú en celular**: los 8 enlaces ocupaban 3 renglones y solo el primero quedaba dentro de la barra roja.~~ **Resuelto:** por debajo de 993 px el menú se reemplaza por un botón ☰ que abre un menú lateral (*sidenav* de Materialize), armado en `js/main.js` a partir del menú principal. Es accesible: `aria-expanded`, el foco pasa al primer enlace al abrir, se cierra con Escape y el foco vuelve al botón.
 3. **Recursos que bloquean el primer dibujo**: Materialize CSS y Google Fonts se cargan desde CDN antes de mostrar la página (unos 1,1 s en 4G lenta). Se podrían servir desde el propio servidor.

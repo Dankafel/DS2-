@@ -193,3 +193,14 @@ main img.responsive-img:not(.circle) { border-radius: var(--radio-sm); }
    nombre en texto ("trending_up") y ocuparía más espacio; al llegar la fuente todo "saltaba".
    Se reserva el ancho final del ícono desde el principio. */
 .material-icons { width: 1em; overflow: hidden; }
+
+/* Menú lateral (celular y tablet), armado en js/main.js a partir del menú principal */
+nav .sidenav-trigger { margin: 0 4px; }
+.sidenav { background: #fff; }
+.sidenav li > a.nav-icon-link { display: flex; align-items: center; gap: 16px; color: #212121; font-size: 16px; font-weight: 600; }
+.sidenav li > a.nav-icon-link > i.material-icons { margin: 0; color: #c62828; }
+.sidenav li.active > a.nav-icon-link { background: #ffebee; color: #b71c1c; }
+.sidenav li > a.nav-icon-link:focus-visible { outline: 3px solid #c62828; outline-offset: -3px; }
+/* El menú lateral y su fondo oscuro quedan por encima del botón de accesibilidad (z-index 9999) */
+.sidenav-overlay { z-index: 10001; }
+.sidenav { z-index: 10002; }
