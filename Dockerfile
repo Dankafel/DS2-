@@ -1,4 +1,6 @@
 FROM node:22-alpine
+# Vincula la imagen publicada en ghcr.io con este repositorio; sin esto GitHub rechaza la publicación (denied).
+LABEL org.opencontainers.image.source="https://github.com/Dankafel/DS2-"
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 DB_FILE=/app/data/lospits.db
 COPY package.json ./
