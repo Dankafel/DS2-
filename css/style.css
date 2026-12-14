@@ -280,4 +280,7 @@ footer .footer-tools { margin:0 0 .5rem; }
     margin-left: 5px;
   }
 }
-\n\n/* El atributo hidden debe prevalecer sobre los estilos de componentes y rejillas. */\n[hidden] { display: none !important; }\n
+
+
+/* El atributo hidden debe prevalecer sobre los estilos de componentes y rejillas. */
+[hidden] { display: none !important; }
