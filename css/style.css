@@ -342,3 +342,94 @@ footer .footer-tools { margin:0 0 .5rem; }
     margin-left: 6px;
   }
 }
+
+
+/* FIX NAVBAR: la marca nunca comparte espacio con el primer enlace.
+   Se usa flex (no grid) para anular las reglas anteriores de Materialize. */
+@media (min-width: 993px) {
+  nav .nav-wrapper.container {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 20px !important;
+  }
+
+  nav .nav-wrapper.container > a.brand-logo {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    flex: 0 0 190px !important;
+    width: 190px !important;
+    max-width: 190px !important;
+    min-width: 190px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    line-height: 1 !important;
+  }
+
+  nav .nav-wrapper.container > a.brand-logo img {
+    display: block !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+  }
+
+  nav .nav-wrapper.container > a.brand-logo .brand-nombre {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    font-size: 21px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+
+  nav .nav-wrapper.container > ul#menu-principal {
+    position: static !important;
+    float: none !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+  }
+
+  nav ul#menu-principal > li {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* En portátiles, el menú se desplaza horizontalmente sin invadir el logo. */
+@media (min-width: 993px) and (max-width: 1100px) {
+  nav .nav-wrapper.container {
+    gap: 12px !important;
+  }
+  nav .nav-wrapper.container > a.brand-logo {
+    flex-basis: 175px !important;
+    width: 175px !important;
+    min-width: 175px !important;
+    max-width: 175px !important;
+  }
+  nav .nav-wrapper.container > a.brand-logo img {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  nav .nav-wrapper.container > a.brand-logo .brand-nombre {
+    font-size: 19px !important;
+  }
+}
