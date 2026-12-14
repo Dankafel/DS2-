@@ -233,26 +233,46 @@
     'Tu propio taller, al alcance de tu bolsillo.':'Your own workshop, within reach.'
 
   };
-  var reverse = {};
-  Object.keys(D).forEach(function (es) { reverse[D[es]] = es; });
+  // Motor estable: conserva siempre el texto original y traduce desde esa fuente.
+  // Así no depende de invertir traducciones ni de volver a traducir texto ya cambiado.
+  var originalText = new WeakMap();
+  var originalAttrs = new WeakMap();
+  var originalTitle = document.title;
   var lang = 'es';
   try {
     var saved = localStorage.getItem('lp_idioma');
     if (saved === 'en' || saved === 'es') lang = saved;
   } catch (e) {}
 
-  function translateTextNode(node) {
-    if (!node || !node.nodeValue || !node.nodeValue.trim()) return;
-    var raw = node.nodeValue;
-    var lead = (raw.match(/^\s*/) || [''])[0];
-    var tail = (raw.match(/\s*$/) || [''])[0];
-    var key = raw.trim();
-    var value = lang === 'en' ? D[key] : reverse[key];
-    if (value && value !== key) node.nodeValue = lead + value + tail;
+  function translated(source) {
+    var key = String(source == null ? '' : source).trim();
+    var value = D[key];
+    if (!value) return source;
+    var lead = (String(source).match(/^\\s*/) || [''])[0];
+    var tail = (String(source).match(/\\s*$/) || [''])[0];
+    return lead + value + tail;
   }
+
+  function saveAttr(el, attr) {
+    var values = originalAttrs.get(el);
+    if (!values) { values = {}; originalAttrs.set(el, values); }
+    if (!(attr in values)) values[attr] = el.getAttribute(attr);
+    return values[attr];
+  }
+
+  function translateNode(node) {
+    if (!node || !node.nodeValue || !node.nodeValue.trim()) return;
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    var source = originalText.get(node);
+    var next = lang === 'en' ? translated(source) : source;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+
   function translateElement(root) {
-    if (!root || root.nodeType !== 1 && root.nodeType !== 9) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    if (!root) return;
+    var doc = root.nodeType === 9 ? root : root.ownerDocument;
+    if (!doc) return;
+    var walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var p = node.parentElement;
         if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/i.test(p.tagName)) return NodeFilter.FILTER_REJECT;
@@ -260,55 +280,82 @@
       }
     });
     var node;
-    while ((node = walker.nextNode())) translateTextNode(node);
+    while ((node = walker.nextNode())) translateNode(node);
 
-    var attrs = ['placeholder','aria-label','title','alt'];
-    root.querySelectorAll && root.querySelectorAll('*').forEach(function (el) {
+    var elements = [];
+    if (root.nodeType === 1) elements.push(root);
+    if (root.querySelectorAll) elements = elements.concat(Array.from(root.querySelectorAll('*')));
+    var attrs = ['placeholder', 'aria-label', 'title', 'alt'];
+    elements.forEach(function (el) {
       attrs.forEach(function (attr) {
-        var value = el.getAttribute(attr);
-        if (!value) return;
-        var next = lang === 'en' ? D[value] : reverse[value];
-        if (next) el.setAttribute(attr, next);
+        if (!el.hasAttribute(attr)) return;
+        var source = saveAttr(el, attr);
+        if (source == null) return;
+        var next = lang === 'en' ? translated(source) : source;
+        if (el.getAttribute(attr) !== next) el.setAttribute(attr, next);
       });
     });
-    if (root === document) {
-      var title = document.title;
-      var nextTitle = lang === 'en' ? D[title] : reverse[title];
-      if (nextTitle) document.title = nextTitle;
-    }
   }
-  function apply() {
+
+  function applyLanguage() {
     document.documentElement.lang = lang;
     translateElement(document);
+    document.title = lang === 'en' ? translated(originalTitle) : originalTitle;
     var btn = document.getElementById('btn-idioma');
     if (btn) {
       btn.textContent = lang === 'es' ? 'English' : 'Español';
       btn.setAttribute('aria-label', lang === 'es' ? 'Change language to English' : 'Cambiar idioma a español');
-      btn.setAttribute('title', btn.getAttribute('aria-label'));
+      btn.setAttribute('title', lang === 'es' ? 'Change language to English' : 'Cambiar idioma a español');
     }
+    document.documentElement.setAttribute('data-language', lang);
   }
-  function iniciar() {
-    apply();
+
+  function setLanguage(next) {
+    if (next !== 'es' && next !== 'en') return;
+    lang = next;
+    try { localStorage.setItem('lp_idioma', lang); } catch (e) {}
+    applyLanguage();
+    document.dispatchEvent(new CustomEvent('lp:idioma-cambiado', { detail: { idioma: lang } }));
+  }
+
+  function init() {
+    applyLanguage();
+    // Traduce componentes que se agreguen después (catálogo, pedidos y panel).
     var observer = new MutationObserver(function (records) {
       records.forEach(function (record) {
-        if (record.type === 'characterData') translateTextNode(record.target);
-        record.addedNodes && record.addedNodes.forEach(function (node) {
-          if (node.nodeType === 1) translateElement(node);
-          else if (node.nodeType === 3) translateTextNode(node);
+        if (record.type === 'characterData') translateNode(record.target);
+        record.addedNodes && record.addedNodes.forEach(function (added) {
+          if (added.nodeType === 1) translateElement(added);
+          else if (added.nodeType === 3) translateNode(added);
         });
       });
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    if (document.body) observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // Listener directo al botón; además del listener delegado como respaldo.
+    var button = document.getElementById('btn-idioma');
+    if (button) button.addEventListener('click', function (event) {
+      event.preventDefault();
+      setLanguage(lang === 'es' ? 'en' : 'es');
+    });
   }
+
+  // Respaldo delegado por si el pie de página se renderiza después.
   document.addEventListener('click', function (event) {
-    var btn = event.target.closest && event.target.closest('#btn-idioma');
-    if (!btn) return;
+    var target = event.target;
+    var button = target && target.closest ? target.closest('#btn-idioma') : null;
+    if (!button) return;
+    if (button.dataset.lpBound === '1') return;
     event.preventDefault();
-    lang = lang === 'es' ? 'en' : 'es';
-    try { localStorage.setItem('lp_idioma', lang); } catch (e) {}
-    apply();
-    document.dispatchEvent(new CustomEvent('lp:idioma-cambiado', { detail: { idioma: lang } }));
+    setLanguage(lang === 'es' ? 'en' : 'es');
   }, true);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar, { once: true });
-  else iniciar();
+
+  window.LP_I18N = {
+    setLanguage: setLanguage,
+    getLanguage: function () { return lang; },
+    translate: translateElement
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();
