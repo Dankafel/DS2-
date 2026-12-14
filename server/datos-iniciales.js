@@ -11,7 +11,7 @@ module.exports = [
     "stock": 25,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#0",
+    "imagen": "img/productos/filtro-aceite.svg",
     "descripcion": "Filtro de aceite de alto flujo para motores de 4 cilindros. Retiene partículas y alarga la vida del motor."
   },
   {
@@ -24,7 +24,7 @@ module.exports = [
     "stock": 40,
     "dias": 3,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#1",
+    "imagen": "img/productos/bujia.svg",
     "descripcion": "Bujía con electrodo de iridio y aislante cerámico. Encendido estable y menor consumo de combustible."
   },
   {
@@ -37,7 +37,7 @@ module.exports = [
     "stock": 12,
     "dias": 5,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#2",
+    "imagen": "img/productos/correa.svg",
     "descripcion": "Correa reforzada con fibra para sincronizar el árbol de levas y el cigüeñal."
   },
   {
@@ -50,7 +50,7 @@ module.exports = [
     "stock": 0,
     "dias": 7,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#3",
+    "imagen": "img/productos/piston.svg",
     "descripcion": "Pistón forjado con tres anillos, resistente a altas temperaturas y compresión."
   },
   {
@@ -63,7 +63,7 @@ module.exports = [
     "stock": 10,
     "dias": 3,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#4",
+    "imagen": "img/productos/disco-freno.svg",
     "descripcion": "Disco ventilado con perforaciones que disipan el calor y mejoran la frenada en mojado."
   },
   {
@@ -76,7 +76,7 @@ module.exports = [
     "stock": 30,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#5",
+    "imagen": "img/productos/pastillas-freno.svg",
     "descripcion": "Juego de pastillas cerámicas de bajo ruido y poco polvo. Incluye testigo de desgaste."
   },
   {
@@ -89,7 +89,7 @@ module.exports = [
     "stock": 0,
     "dias": 6,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#6",
+    "imagen": "img/productos/tambor-freno.svg",
     "descripcion": "Tambor trasero de hierro fundido balanceado de fábrica."
   },
   {
@@ -102,7 +102,7 @@ module.exports = [
     "stock": 18,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#7",
+    "imagen": "img/productos/manguera-freno.svg",
     "descripcion": "Manguera flexible reforzada para el sistema hidráulico de frenos."
   },
   {
@@ -115,7 +115,7 @@ module.exports = [
     "stock": 8,
     "dias": 4,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#8",
+    "imagen": "img/productos/amortiguador.svg",
     "descripcion": "Amortiguador hidráulico delantero. Mejora la estabilidad y el confort de marcha."
   },
   {
@@ -128,7 +128,7 @@ module.exports = [
     "stock": 14,
     "dias": 5,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#9",
+    "imagen": "img/productos/resorte.svg",
     "descripcion": "Resorte helicoidal de acero al cromo-silicio, con tratamiento anticorrosión."
   },
   {
@@ -141,7 +141,7 @@ module.exports = [
     "stock": 20,
     "dias": 3,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#10",
+    "imagen": "img/productos/rotula.svg",
     "descripcion": "Rótula inferior con guardapolvo incluido. Dirección precisa y sin holguras."
   },
   {
@@ -154,7 +154,7 @@ module.exports = [
     "stock": 35,
     "dias": 2,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#11",
+    "imagen": "img/productos/buje.svg",
     "descripcion": "Buje de caucho con camisa de acero que absorbe vibraciones del brazo de control."
   }
 ,
@@ -168,7 +168,7 @@ module.exports = [
     "stock": 28,
     "dias": 2,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#13",
+    "imagen": "img/productos/filtro-aire.svg",
     "descripcion": "Filtro de aire plisado que retiene polvo y partículas para proteger el sistema de admisión."
   },
   {
@@ -181,7 +181,7 @@ module.exports = [
     "stock": 22,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#15",
+    "imagen": "img/productos/aceite-sintetico.svg",
     "descripcion": "Lubricante sintético multigrado para motores compatibles. Verifica siempre la viscosidad recomendada por el fabricante."
   },
   {
@@ -194,7 +194,7 @@ module.exports = [
     "stock": 6,
     "dias": 5,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#19",
+    "imagen": "img/productos/radiador.svg",
     "descripcion": "Radiador de aluminio para disipación térmica del sistema de refrigeración."
   },
   {
@@ -207,7 +207,7 @@ module.exports = [
     "stock": 16,
     "dias": 3,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#18",
+    "imagen": "img/productos/pastillas-ceramicas.svg",
     "descripcion": "Juego de pastillas cerámicas para aplicaciones compatibles. Confirma referencia y dimensiones antes de comprar."
   },
   {
@@ -220,7 +220,7 @@ module.exports = [
     "stock": 9,
     "dias": 2,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#12",
+    "imagen": "img/productos/bateria-12v.svg",
     "descripcion": "Batería automotriz de 12 voltios y 60 Ah. Comprueba polaridad y dimensiones para tu vehículo."
   },
   {
@@ -233,7 +233,7 @@ module.exports = [
     "stock": 18,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/catalogo-sprite.webp#1",
+    "imagen": "img/productos/bujias-juego.svg",
     "descripcion": "Juego de cuatro bujías de encendido. Verifica el código térmico y la rosca compatibles con tu motor."
   },
   {
@@ -246,7 +246,7 @@ module.exports = [
     "stock": 5,
     "dias": 6,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/catalogo-sprite.webp#14",
+    "imagen": "img/productos/faro-delantero.svg",
     "descripcion": "Conjunto de faro delantero. La compatibilidad depende del modelo, año y versión del vehículo."
   },
   {
@@ -259,7 +259,7 @@ module.exports = [
     "stock": 24,
     "dias": 2,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/catalogo-sprite.webp#16",
+    "imagen": "img/productos/limpiaparabrisas.svg",
     "descripcion": "Juego de plumillas limpiaparabrisas. Mide las longitudes requeridas por tu vehículo."
   }
 ];
