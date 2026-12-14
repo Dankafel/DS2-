@@ -164,7 +164,7 @@
     'Pantalla 2 (Ficha de producto)':'Screen 2 (Product details)',
     'Pantalla 4 (Carrito de compra)':'Screen 4 (Shopping cart)',
     'Agregar':'Add','Eliminar':'Remove','Cancelar':'Cancel','Aceptar':'Accept',
-    'English':'English','Español':'Spanish'
+    'Comprar':'Shop','Encuentra el repuesto que tu vehículo necesita':'Find the spare part your vehicle needs','Explora el catálogo, compara referencias y consulta la disponibilidad antes de realizar tu pedido.':'Browse the catalog, compare part numbers, and check availability before placing your order.','Inventario consultable':'Inventory lookup','Entrega estimada':'Estimated delivery','Atención del taller':'Workshop support','Tu taller virtual':'Your virtual workshop','Compra fácil y segura':'Easy and secure shopping','CATÁLOGO LOS PITS':'LOS PITS CATALOG','Repuestos disponibles':'Available spare parts','Busca por nombre y utiliza los filtros para encontrar la pieza adecuada.':'Search by name and use the filters to find the right part.','Seguir mi pedido':'Track my order','Los precios y existencias se consultan desde el catálogo del sistema. El pedido queda registrado para confirmación del taller; no se realiza un cobro en línea.':'Prices and stock are retrieved from the system catalog. The order is registered for workshop confirmation; no online payment is processed.','Repuestos para tu vehículo':'Spare parts for your vehicle','Buscar por nombre, referencia o categoría...':'Search by name, part number, or category...','English':'English','Español':'Spanish'
   };
   var reverse = {};
   Object.keys(D).forEach(function (es) { reverse[D[es]] = es; });

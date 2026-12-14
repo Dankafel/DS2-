@@ -3,6 +3,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // Se arma un menú lateral copiando los enlaces del menú principal (así no se repiten en cada página).
   var principal = document.getElementById('menu-principal');
   var boton = document.querySelector('.sidenav-trigger');
+  // La tienda es una sección principal disponible desde todas las páginas.
+  if (principal && !principal.querySelector('a[href="comprar.html"]')) {
+    var comprar = document.createElement('li');
+    comprar.innerHTML = '<a href="comprar.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">shopping_bag</i><span>Comprar</span></a>';
+    var wire = principal.querySelector('a[href="wireframe.html"]');
+    if (wire && wire.parentElement) wire.parentElement.before(comprar); else principal.appendChild(comprar);
+  }
+  if (location.pathname.endsWith('/comprar.html')) {
+    var enlaceComprar = principal && principal.querySelector('a[href="comprar.html"]');
+    if (enlaceComprar) { enlaceComprar.parentElement.classList.add('active'); enlaceComprar.setAttribute('aria-current','page'); }
+  }
+
   if (principal && boton && window.M && M.Sidenav) {
     var lateral = document.createElement('ul');
     lateral.id = 'menu-movil';
