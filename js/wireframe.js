@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function filtrar() {
     var t = estado.texto.trim().toLowerCase();
     return PRODUCTOS.filter(function (p) {
-      return (!t || p.nombre.toLowerCase().indexOf(t) !== -1) &&
+      return (!t || [p.nombre, p.ref, p.categoria, p.marca].some(function (v) { return String(v || '').toLowerCase().indexOf(t) !== -1; })) &&
              (!estado.categorias.length || estado.categorias.indexOf(p.categoria) !== -1) &&
              (!estado.proveedores.length || estado.proveedores.indexOf(p.proveedor) !== -1) &&
              (!estado.soloDisponibles || p.disponible) &&
