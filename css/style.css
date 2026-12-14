@@ -284,3 +284,11 @@ footer .footer-tools { margin:0 0 .5rem; }
 
 /* El atributo hidden debe prevalecer sobre los estilos de componentes y rejillas. */
 [hidden] { display: none !important; }
+
+
+/* Admin: las métricas usan tarjetas blancas sobre un fondo oscuro; fijar texto negro
+   para evitar que hereden el color blanco global del body. */
+#a-metricas .metrica,
+#a-metricas .metrica * {
+  color: #000 !important;
+}
