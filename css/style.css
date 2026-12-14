@@ -630,3 +630,30 @@ nav .nav-more-menu > li > a:hover { background: #ffebee !important; color: #b71c
   nav .nav-more[open] > .nav-more-menu { display: block !important; }
   nav .nav-more-menu > li > a.nav-icon-link { padding-left: 48px !important; }
 }
+
+
+/* El mismo desplegable dentro del menú lateral de móviles/tablets. */
+.sidenav .nav-more { display: block; height: auto; }
+.sidenav .nav-more > summary {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 32px !important;
+  color: #212121;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sidenav .nav-more > summary::-webkit-details-marker { display: none; }
+.sidenav .nav-more-menu {
+  display: block;
+  position: static;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+  padding: 0 0 0 12px;
+  background: #fff;
+}
+.sidenav .nav-more-menu > li > a.nav-icon-link { padding-left: 48px !important; }
