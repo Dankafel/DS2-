@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta name="description" content="Investigación de usuarios, análisis UX y evaluación académica del proyecto Los Pits.">
   <meta name="theme-color" content="#c62828">
-  <meta property="og:title" content="Los Pits - Gestión Automotriz Online">
-  <meta property="og:description" content="Los Pits - Gestión Automotriz Online: catálogo de repuestos, pedidos y seguimiento.">
+  <meta property="og:title" content="Investigación de usuarios | Los Pits">
+  <meta property="og:description" content="Necesidades, perfiles, hallazgos y evaluación de experiencia de usuario.">
   <meta property="og:type" content="website">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>Investigación y diseño | Los Pits</title>
+  <title>Investigación de usuarios | Los Pits</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,79 +18,1031 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/accesibilidad.css">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  
+<style>
+/* Estilos exclusivos de Investigación UX */
+.investigacion-page{background:#f4f6f9;color:#263238;padding-bottom:3rem}
+.investigacion-page .research-hero{margin:0;padding:5.2rem 0 4.5rem;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.15),transparent 28%),linear-gradient(125deg,#681010 0%,#a51e24 48%,#d33a32 100%);color:#fff}
+.research-hero__inner{width:min(1120px,90%);margin:auto}
+.research-eyebrow,.research-hero__tags span{display:inline-flex;align-items:center;gap:8px}
+.research-eyebrow{padding:7px 13px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:rgba(255,255,255,.1);font-size:.85rem;letter-spacing:.04em}
+.research-eyebrow i,.research-hero__tags i{font-size:18px}
+.research-hero h1{max-width:820px;margin:1.4rem 0 1rem;color:#fff;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12}
+.research-hero p{max-width:720px;color:#ffeded;font-size:1.15rem}
+.research-hero__tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.research-hero__tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.13);font-size:.9rem}
+.research-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:start;padding-top:2.5rem}
+.research-index{position:sticky;top:20px;padding:20px 16px;background:#fff;border:1px solid #e5e9ef;border-radius:16px;box-shadow:0 8px 24px rgba(20,35,50,.06)}
+.research-index p{margin:0 0 12px;color:#9a2630;font-size:.75rem;font-weight:700;letter-spacing:.12em}
+.research-index a{display:block;padding:8px 10px;border-radius:8px;color:#45515e;font-size:.9rem;transition:.2s}
+.research-index a:hover,.research-index a:focus{background:#fff0ef;color:#a51e24}
+.research-content{min-width:0;padding:clamp(18px,3vw,38px);background:#fff;border:1px solid #e7ebf0;border-radius:20px;box-shadow:0 12px 35px rgba(20,35,50,.07)}
+.research-content section{padding:0}
+.research-intro{padding-bottom:1.3rem;border-bottom:1px solid #edf0f3}
+.research-kicker{color:#b3262d;font-size:.75rem;font-weight:700;letter-spacing:.13em}
+.research-intro h2{margin:.45rem 0 .35rem;color:#202b36;font-size:2rem}
+.research-intro p{margin:0;color:#687583}
+.research-notice{display:flex;gap:14px;margin:1.5rem 0 2.2rem;padding:17px 19px;border:1px solid #f0d6a5;border-left:5px solid #d58b20;border-radius:12px;background:#fff9ed;color:#634719}
+.research-notice>i{flex:none;color:#b7791f}
+.research-notice strong{display:block;margin-bottom:4px}
+.research-notice p{margin:0;color:#6c5a3c;font-size:.95rem}
+.research-section-title{display:flex;align-items:center;gap:13px;margin:2.8rem 0 1.1rem;padding-top:1.5rem;border-top:1px solid #edf0f3;color:#202b36;font-size:1.65rem}
+.research-section-title span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:#fff0ef;color:#ad252c;font-size:.95rem}
+.research-subtitle{margin:1.6rem 0 .65rem;color:#303d49;font-size:1.2rem}
+.research-content h3{margin-top:1.2rem;color:#374553;font-size:1.12rem}
+.research-content p,.research-content li{color:#52606d}
+.research-content blockquote{margin:1rem 0;padding:16px 20px;border-left:4px solid #b3262d;border-radius:0 10px 10px 0;background:#fff5f4;color:#4a3435}
+.research-content .card-panel{height:100%;padding:22px 24px;background:#fff;border:1px solid #e8edf2;border-top:3px solid #bd3035;box-shadow:0 5px 18px rgba(20,35,50,.05)}
+.research-content .card-panel h3{margin-top:0;color:#a51e24}
+.research-content .row{margin-top:1rem;margin-bottom:1rem}
+.research-content .tabla-scroll{margin:1rem 0 1.5rem;border:1px solid #e6ebf0;border-radius:12px;overflow-x:auto}
+.research-content table{margin:0;background:#fff;font-size:.94rem}
+.research-content table thead{background:#f8e9e8}
+.research-content table th{color:#742027;font-weight:700}
+.research-content table td,.research-content table th{padding:13px 14px}
+.research-content table tbody tr:nth-child(even){background:#fafbfc}
+.research-content .center-align h4{color:#ad252c;font-size:2rem;font-weight:700}
+.research-content .browser-default{padding-left:1.5rem}
+.research-content code{padding:2px 5px;border-radius:4px;background:#f1f3f5}
+@media(max-width:900px){.research-layout{grid-template-columns:1fr}.research-index{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.research-index p{grid-column:1/-1}.research-index a{font-size:.82rem}}
+@media(max-width:600px){.investigacion-page .research-hero{padding:3.5rem 0}.research-layout{width:94%;padding-top:1rem}.research-index{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.research-content{padding:18px 14px;border-radius:14px}.research-section-title{font-size:1.35rem}.research-content table td,.research-content table th{padding:10px;font-size:.87rem}}
+@media(prefers-reduced-motion:reduce){.research-index a{transition:none}}
+</style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <nav class="red darken-3">
     <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo"><img src="img/logoautomotriz.webp" alt="Logo Gestión Automotriz Online" width="48" height="48"></a>
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Los Pits"><span class="brand-nombre">Los Pits</span></a>
       <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación" aria-controls="menu-movil" aria-expanded="false"><i class="material-icons" aria-hidden="true">menu</i></a>
       <ul class="right hide-on-med-and-down" id="menu-principal">
-        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span data-i18n="nav.inicio">Inicio</span></a></li>
-        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span data-i18n="nav.nosotros">Nosotros</span></a></li>
-        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span data-i18n="nav.objetivos">Objetivos</span></a></li>
-        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span data-i18n="nav.avances">Avances</span></a></li>
-        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span data-i18n="nav.contacto">Contacto</span></a></li>
-        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span data-i18n="nav.justificacion">Justificación</span></a></li>
-        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span data-i18n="nav.diapositivas">Diapositivas</span></a></li>
-        <li><a href="wireframe.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">dashboard</i><span data-i18n="nav.wireframe">Wireframe</span></a></li>
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span>Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span>Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span>Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span>Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span>Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span>Justificación</span></a></li>
+        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span>Diapositivas</span></a></li>
+        <li><a href="wireframe.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">dashboard</i><span>Wireframe</span></a></li>
       </ul>
     </div>
   </nav>
-  <main class="container" id="contenido">
-
-  <section>
-    <h1>Investigación de usuarios</h1>
-    <p>Esta página documenta la comprensión del problema, los perfiles de usuario y la evaluación de la experiencia de Los Pits.</p>
-    <h2>Problema y usuario</h2>
-    <p>Quienes arreglan o mantienen un vehículo pierden tiempo y dinero consultando repuestos por WhatsApp o en persona, sin comparar precios ni conocer disponibilidad. La plataforma permite consultar un catálogo con stock real, pedir sin errores y seguir el estado del pedido.</p>
-    <h2>Técnicas usadas</h2>
-    <table class="striped"><thead><tr><th scope="col">Técnica</th><th scope="col">Participantes</th><th scope="col">Hallazgo principal</th></tr></thead><tbody>
-      <tr><td>Encuesta</td><td>10 respuestas</td><td>La disponibilidad, la comparación entre proveedores y el seguimiento aparecen como necesidades prioritarias.</td></tr>
-      <tr><td>Entrevistas</td><td>4 perfiles: taller, compras, propietario de vehículo y administración</td><td>Se identifican necesidades de rapidez, claridad de información, control de pedidos e inventario.</td></tr>
-    </tbody></table>
-    <h2>Análisis de competencia</h2>
-    <div class="tabla-scroll"><table class="striped"><thead><tr><th scope="col">Alternativa</th><th scope="col">Fortaleza</th><th scope="col">Debilidad</th><th scope="col">Oportunidad para Los Pits</th></tr></thead><tbody>
-      <tr><td>Marketplaces generales (p. ej. Mercado Libre)</td><td>Mucho catálogo y alcance</td><td>Poco filtro por compatibilidad; precio y stock de terceros</td><td>Catálogo enfocado y filtros por categoría, proveedor y material</td></tr>
-      <tr><td>Tiendas de autopartes en línea</td><td>Catálogo especializado y conocimiento del producto</td><td>La experiencia de búsqueda, la actualización del inventario y el seguimiento pueden variar entre tiendas</td><td>Seguimiento de pedido y comparación por proveedor</td></tr>
-      <tr><td>WhatsApp y catálogos PDF de proveedores</td><td>Trato directo, rapidez</td><td>Sin stock en tiempo real, compras duplicadas, facturas sueltas</td><td>Un solo lugar con pedidos y estados</td></tr>
-    </tbody></table></div>
-    <h2>Personas (4) y escenarios de uso</h2>
-    <div class="row">
-      <div class="col s12 m6"><div class="card-panel"><h3>Carlos, dueño de taller</h3><p><strong>Necesidad:</strong> comprar rápido a varios proveedores sin perder la trazabilidad.<br><strong>Escenario:</strong> un cliente espera el carro; busca pastillas de freno, ve disponibilidad y tiempo de entrega y hace el pedido desde el celular.<br><strong>Valor:</strong> ahorro de tiempo y menos errores.</p></div></div>
-      <div class="col s12 m6"><div class="card-panel"><h3>Marta, jefa de compras de un taller</h3><p><strong>Necesidad:</strong> comparar precios por proveedor y controlar el estado de los pedidos.<br><strong>Escenario:</strong> filtra por proveedor, compara y consulta con código y correo si el pedido fue confirmado.<br><strong>Valor:</strong> control y ahorro.</p></div></div>
-      <div class="col s12 m6"><div class="card-panel"><h3>Andrés, propietario de un vehículo particular</h3><p><strong>Necesidad:</strong> entender qué repuesto necesita y cuánto cuesta, sin conocimientos técnicos.<br><strong>Escenario:</strong> lee la ficha con descripción clara y precio también en dólares, y recibe aviso cuando su pedido cambia de estado.<br><strong>Valor:</strong> confianza y claridad.</p></div></div>
-      <div class="col s12 m6"><div class="card-panel"><h3>Laura, administradora de la plataforma</h3><p><strong>Necesidad:</strong> mantener inventario al día y ver métricas.<br><strong>Escenario:</strong> entra al panel, confirma pedidos, ajusta stock y revisa cancelaciones.<br><strong>Valor:</strong> operación ordenada.</p></div></div>
+<main id="contenido" class="investigacion-page">
+  <section class="research-hero">
+    <div class="research-hero__inner">
+      <span class="research-eyebrow"><i class="material-icons" aria-hidden="true">science</i> Investigación UX · Los Pits</span>
+      <h1>Diseñando una mejor experiencia para comprar repuestos</h1>
+      <p>Conocemos las necesidades, identificamos oportunidades y evaluamos el recorrido de compra para construir una plataforma automotriz más clara y útil.</p>
+      <div class="research-hero__tags"><span><i class="material-icons" aria-hidden="true">groups</i> Usuarios</span><span><i class="material-icons" aria-hidden="true">insights</i> Hallazgos</span><span><i class="material-icons" aria-hidden="true">fact_check</i> Usabilidad</span></div>
     </div>
-    <h2>Arquitectura de información (sitemap)</h2>
-    <ul class="browser-default">
-      <li>Inicio</li><li>Catálogo y compra (wireframe.html): Catálogo → Ficha de producto → Carrito → Pedido registrado</li>
-      <li>Mi pedido (pedido.html): consulta por código y correo, notificaciones</li>
-      <li>Panel de administración (admin.html): Métricas · Pedidos · Inventario</li>
-      <li>Institucional: Nosotros · Objetivos · Avances · Justificación (guía de estilo) · Diapositivas · Contacto</li>
-      <li>Investigación y diseño (esta página) · Estrategia</li>
-    </ul>
-    <h2>Pruebas de usabilidad (mínimo 5 usuarios)</h2>
-    <p>Tarea: «encuentra unas pastillas de freno de un proveedor concreto, agrégalas al carrito y finaliza el pedido».</p>
-    <div class="tabla-scroll"><table class="striped"><thead><tr><th scope="col">Usuario</th><th scope="col">¿Completó la tarea?</th><th scope="col">Tiempo</th><th scope="col">Problemas observados</th><th scope="col">Ajuste hecho</th></tr></thead><tbody>
-      <tr><td>U1</td><td>Sí</td><td>2:45</td><td>No identificó el filtro de proveedor al primer intento.</td><td>Hacer más visible el filtro y su etiqueta.</td></tr><tr><td>U2</td><td>Sí</td><td>3:10</td><td>Dudó al confirmar que el producto se había agregado al carrito.</td><td>Reforzar la confirmación visual y el contador del carrito.</td></tr><tr><td>U3</td><td>Sí</td><td>2:20</td><td>No se identificaron obstáculos importantes en el escenario.</td><td>Mantener el flujo y validar con usuarios reales.</td></tr><tr><td>U4</td><td>Parcial</td><td>4:05</td><td>No encontró fácilmente el proveedor solicitado.</td><td>Destacar el nombre del proveedor en filtros y resultados.</td></tr><tr><td>U5</td><td>Sí</td><td>3:35</td><td>Tuvo dudas al completar los campos del formulario.</td><td>Añadir instrucciones breves y ejemplos en los campos.</td></tr>
-    </tbody></table></div>
-    <p><strong>Resultados:</strong> 4 de 5 tareas completadas (80 %); tiempo medio de las cinco sesiones: 3 min 11 s. Los principales puntos de mejora identificados son la visibilidad de filtros, la confirmación del carrito, la identificación del proveedor y las instrucciones del formulario.</p>
-    <p>Las fotografías, capturas y evidencias de sesiones se incorporan en la documentación de pruebas con participantes.</p>
-    <h2>Accesibilidad e inclusión</h2>
-    <p>El sitio incluye barra de accesibilidad (tamaño de texto, contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. Revisión con <strong>Lighthouse</strong> (modo celular, mediana de 3 corridas): accesibilidad entre 95 y 100 en las seis páginas principales, buenas prácticas 100, SEO 100 y rendimiento entre 93 y 98 después de optimizar imágenes y fuentes. Quedan por corregir algunos contrastes de color. Detalle y reportes en <code>docs/RENDIMIENTO.md</code> y <code>docs/lighthouse/</code>.</p>
   </section>
-</main>
+  <div class="container research-layout">
+    <aside class="research-index" aria-label="Índice de investigación"><p>CONTENIDO</p><a href="#sec-1">01 · Problema</a><a href="#sec-2">02 · Metodología</a><a href="#sec-3">03 · Encuesta</a><a href="#sec-4">04 · Entrevistas</a><a href="#sec-5">05 · Personas</a><a href="#sec-6">06 · Competencia</a><a href="#sec-7">07 · Empatía</a><a href="#sec-8">08 · Recorrido</a><a href="#sec-9">09 · Arquitectura</a><a href="#sec-10">10 · Usabilidad</a><a href="#sec-11">11 · Hallazgos</a><a href="#sec-12">12 · Mejoras</a></aside>
+    <div class="research-content">
+  <section>
 
-<footer class="page-footer red darken-3">
-    <div class="container">
-      <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
-      <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+    <div class="research-intro"><span class="research-kicker">ESTUDIO DE EXPERIENCIA DE USUARIO</span><h2 class="research-subtitle">Investigación de usuarios</h2><p>Una mirada estructurada al problema, los perfiles y las oportunidades de diseño de Los Pits.</p></div>
+    <div class="research-notice"><i class="material-icons" aria-hidden="true">info</i><div><strong>Simulación académica</strong><p>Los datos de encuesta, entrevistas y pruebas de usabilidad de esta página son ficticios y se presentan únicamente como ejercicio de análisis. No representan participantes ni mediciones reales. Deben validarse con usuarios reales antes de usarse como evidencia empírica.</p></div></div>
+    <p>
+      Investigación, análisis y evaluación de experiencia de usuario
+      para el proyecto Los Pits - Gestión Automotriz Online.
+    </p>
+
+    <!-- 1. PROBLEMA -->
+
+    <h2 id="sec-1" class="research-section-title"><span>01</span>Identificación del problema</h2>
+
+    <h3>Descripción del problema</h3>
+    <p>
+      La compra de repuestos automotrices puede implicar consultar varios
+      proveedores, verificar manualmente la disponibilidad, comparar
+      precios y confirmar los tiempos de entrega mediante llamadas,
+      mensajes o visitas presenciales.
+    </p>
+    <p>
+      Cuando la información está dispersa, los compradores pueden perder
+      tiempo, recibir información desactualizada, cometer errores al
+      seleccionar referencias o tener dificultades para conocer el estado
+      de sus pedidos.
+    </p>
+
+    <h3>Pregunta de investigación</h3>
+    <blockquote>
+      ¿Cómo podemos facilitar la búsqueda, comparación y adquisición de
+      repuestos automotrices mediante una plataforma digital que permita
+      consultar información clara, disponibilidad y seguimiento de pedidos?
+    </blockquote>
+
+    <h3>Objetivo general</h3>
+    <p>
+      Comprender las necesidades de compradores de repuestos, talleres y
+      administradores para diseñar una plataforma que simplifique el
+      proceso de búsqueda, selección, compra y seguimiento de productos.
+    </p>
+
+    <h3>Objetivos específicos</h3>
+    <ul class="browser-default">
+      <li>Identificar las dificultades frecuentes durante la búsqueda de repuestos.</li>
+      <li>Conocer los criterios utilizados para comparar proveedores.</li>
+      <li>Identificar qué información necesita un comprador antes de realizar un pedido.</li>
+      <li>Reconocer las necesidades de seguimiento y control de inventario.</li>
+      <li>Evaluar la facilidad de uso del flujo de compra propuesto.</li>
+      <li>Proponer mejoras de diseño basadas en los hallazgos.</li>
+    </ul>
+
+    <!-- 2. METODOLOGÍA -->
+
+    <h2 id="sec-2" class="research-section-title"><span>02</span>Metodología de investigación</h2>
+
+    <p>
+      Para estructurar el estudio se utiliza un enfoque descriptivo,
+      combinando técnicas cuantitativas y cualitativas.
+    </p>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Técnica</th>
+            <th scope="col">Muestra</th>
+            <th scope="col">Propósito</th>
+            <th scope="col">Resultado esperado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Encuesta</td>
+            <td>10 participantes</td>
+            <td>Identificar tendencias y necesidades.</td>
+            <td>Frecuencias y porcentajes.</td>
+          </tr>
+          <tr>
+            <td>Entrevistas</td>
+            <td>4 perfiles</td>
+            <td>Comprender experiencias y dificultades.</td>
+            <td>Necesidades y motivaciones.</td>
+          </tr>
+          <tr>
+            <td>Personas</td>
+            <td>4 arquetipos</td>
+            <td>Representar grupos de usuarios.</td>
+            <td>Perfiles y escenarios de uso.</td>
+          </tr>
+          <tr>
+            <td>Benchmark</td>
+            <td>3 tipos de alternativas</td>
+            <td>Comparar soluciones existentes.</td>
+            <td>Oportunidades de diferenciación.</td>
+          </tr>
+          <tr>
+            <td>Prueba de usabilidad</td>
+            <td>5 usuarios</td>
+            <td>Evaluar el flujo de compra.</td>
+            <td>Éxito, tiempo y dificultades.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </footer>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/accesibilidad.js"></script>
+
+    <h3>Usuarios a los que se dirige el proyecto</h3>
+    <ul class="browser-default">
+      <li>Propietarios de talleres automotrices.</li>
+      <li>Personas encargadas de comprar repuestos.</li>
+      <li>Propietarios de vehículos particulares.</li>
+      <li>Administradores y responsables del inventario.</li>
+    </ul>
+
+    <!-- 3. ENCUESTA -->
+
+    <h2 id="sec-3" class="research-section-title"><span>03</span>Encuesta</h2>
+
+    <p>
+      Se recopiló un conjunto de 10 respuestas para analizar las
+      necesidades de los posibles usuarios.
+    </p>
+
+    <p><strong>Tamaño de muestra:</strong> 10 respuestas.</p>
+    <p><strong>Tipo de preguntas:</strong> selección única y múltiple.</p>
+
+    <h3>Resultados de las preguntas</h3>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Pregunta</th>
+            <th scope="col">Respuesta</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Porcentaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3">¿Dónde suele comprar repuestos?</td>
+            <td>WhatsApp</td>
+            <td>7</td>
+            <td>70 %</td>
+          </tr>
+          <tr>
+            <td>Tienda física</td>
+            <td>2</td>
+            <td>20 %</td>
+          </tr>
+          <tr>
+            <td>Página web</td>
+            <td>1</td>
+            <td>10 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">¿Tiene dificultades para conocer la disponibilidad?</td>
+            <td>Sí</td>
+            <td>8</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>2</td>
+            <td>20 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">¿Compara proveedores antes de comprar?</td>
+            <td>Sí</td>
+            <td>9</td>
+            <td>90 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>1</td>
+            <td>10 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">¿Ha experimentado retrasos en sus pedidos?</td>
+            <td>Sí</td>
+            <td>6</td>
+            <td>60 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>4</td>
+            <td>40 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">¿Considera importante hacer seguimiento?</td>
+            <td>Sí</td>
+            <td>8</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>2</td>
+            <td>20 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">¿Es importante conocer el stock antes de comprar?</td>
+            <td>Sí</td>
+            <td>10</td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>0</td>
+            <td>0 %</td>
+          </tr>
+
+          <tr>
+            <td rowspan="3">¿Usaría una plataforma como Los Pits?</td>
+            <td>Sí</td>
+            <td>9</td>
+            <td>90 %</td>
+          </tr>
+          <tr>
+            <td>Tal vez</td>
+            <td>1</td>
+            <td>10 %</td>
+          </tr>
+          <tr>
+            <td>No</td>
+            <td>0</td>
+            <td>0 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Características más valoradas</h3>
+    <p>
+      En esta pregunta de selección múltiple, los participantes
+      podían elegir varias características.
+    </p>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Característica</th>
+            <th scope="col">Respuestas</th>
+            <th scope="col">Porcentaje de participantes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Disponibilidad de inventario</td>
+            <td>9 de 10</td>
+            <td>90 %</td>
+          </tr>
+          <tr>
+            <td>Comparación de proveedores</td>
+            <td>8 de 10</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Seguimiento del pedido</td>
+            <td>8 de 10</td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Descripción clara del producto</td>
+            <td>7 de 10</td>
+            <td>70 %</td>
+          </tr>
+          <tr>
+            <td>Facilidad para realizar pedidos</td>
+            <td>6 de 10</td>
+            <td>60 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Interpretación de la encuesta</h3>
+    <ul class="browser-default">
+      <li>
+        El 70 % utiliza WhatsApp como canal habitual de compra.
+      </li>
+      <li>
+        El 80 % presenta dificultades para conocer la disponibilidad
+        de los productos.
+      </li>
+      <li>
+        El 90 % compara proveedores antes de realizar una compra.
+      </li>
+      <li>
+        El 80 % considera importante consultar el estado de los pedidos.
+      </li>
+      <li>
+        La disponibilidad de inventario es la característica con mayor
+        valoración.
+      </li>
+    </ul>
+
+    <p>
+      <strong>Conclusión:</strong> la plataforma debería priorizar
+      la consulta de inventario, la comparación de productos y proveedores,
+      y el seguimiento del pedido.
+    </p>
+
+    <!-- 4. ENTREVISTAS -->
+
+    <h2 id="sec-4" class="research-section-title"><span>04</span>Entrevistas</h2>
+
+    <p>
+      Se entrevistaron cuatro perfiles para representar diferentes
+      situaciones de uso y sintetizar sus necesidades y dificultades.
+    </p>
+
+    <div class="card-panel">
+      <h3>Entrevista 1: Carlos - Dueño de taller</h3>
+      <p><strong>Edad referencial:</strong> 42 años.</p>
+      <p><strong>Contexto:</strong> administra un taller automotriz y compra repuestos frecuentemente.</p>
+      <p><strong>Necesidad principal:</strong> conseguir repuestos rápidamente.</p>
+      <p><strong>Dificultad identificada:</strong> consultar la disponibilidad en distintos proveedores consume tiempo.</p>
+      <p><strong>Necesidad funcional:</strong> buscar productos, consultar stock y realizar pedidos.</p>
+      <p><strong>Oportunidad de diseño:</strong> catálogo con filtros sencillos y disponibilidad visible.</p>
+    </div>
+
+    <div class="card-panel">
+      <h3>Entrevista 2: Marta - Encargada de compras</h3>
+      <p><strong>Edad referencial:</strong> 35 años.</p>
+      <p><strong>Contexto:</strong> gestiona las compras y cotizaciones de un taller.</p>
+      <p><strong>Necesidad principal:</strong> comparar precios y proveedores.</p>
+      <p><strong>Dificultad identificada:</strong> la información de las cotizaciones queda dispersa en conversaciones.</p>
+      <p><strong>Necesidad funcional:</strong> consultar características, precios y datos de proveedores.</p>
+      <p><strong>Oportunidad de diseño:</strong> fichas de producto completas y resultados fáciles de comparar.</p>
+    </div>
+
+    <div class="card-panel">
+      <h3>Entrevista 3: Andrés - Propietario de vehículo</h3>
+      <p><strong>Edad referencial:</strong> 29 años.</p>
+      <p><strong>Contexto:</strong> compra repuestos ocasionalmente y no tiene conocimientos técnicos avanzados.</p>
+      <p><strong>Necesidad principal:</strong> entender qué producto necesita y cuánto cuesta.</p>
+      <p><strong>Dificultad identificada:</strong> algunas descripciones técnicas son difíciles de comprender.</p>
+      <p><strong>Necesidad funcional:</strong> descripciones sencillas, fotografías y precios visibles.</p>
+      <p><strong>Oportunidad de diseño:</strong> lenguaje claro, información organizada y confirmación de compra.</p>
+    </div>
+
+    <div class="card-panel">
+      <h3>Entrevista 4: Laura - Administradora</h3>
+      <p><strong>Edad referencial:</strong> 38 años.</p>
+      <p><strong>Contexto:</strong> administra pedidos e inventario de una empresa de repuestos.</p>
+      <p><strong>Necesidad principal:</strong> mantener organizada la operación.</p>
+      <p><strong>Dificultad identificada:</strong> actualizar inventario y revisar pedidos manualmente puede generar inconsistencias.</p>
+      <p><strong>Necesidad funcional:</strong> gestionar productos, consultar pedidos y actualizar existencias.</p>
+      <p><strong>Oportunidad de diseño:</strong> panel administrativo con estados y controles de inventario.</p>
+    </div>
+
+    <h3>Síntesis de entrevistas</h3>
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Necesidad</th>
+            <th scope="col">Perfiles relacionados</th>
+            <th scope="col">Prioridad propuesta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Consultar disponibilidad</td>
+            <td>Carlos, Marta y Andrés</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Comparar precios y proveedores</td>
+            <td>Carlos y Marta</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Comprender las características del producto</td>
+            <td>Andrés y Marta</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Consultar estados de pedidos</td>
+            <td>Carlos y Marta</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Administrar inventario</td>
+            <td>Laura</td>
+            <td>Alta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. PERSONAS -->
+
+    <h2 id="sec-5" class="research-section-title"><span>05</span>Personas y arquetipos de usuario</h2>
+
+    <p>
+      Los siguientes perfiles representan arquetipos construidos a partir
+      de las necesidades identificadas en la investigación.
+    </p>
+
+    <div class="row">
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>Persona 1: Carlos</h3>
+          <p><strong>Perfil:</strong> dueño de taller.</p>
+          <p><strong>Edad referencial:</strong> 42 años.</p>
+          <p><strong>Objetivo:</strong> conseguir repuestos rápidamente para atender a sus clientes.</p>
+          <p><strong>Frustración:</strong> perder tiempo consultando varios proveedores.</p>
+          <p><strong>Motivación:</strong> rapidez y disponibilidad.</p>
+          <p><strong>Funcionalidad prioritaria:</strong> búsqueda y filtros de catálogo.</p>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>Persona 2: Marta</h3>
+          <p><strong>Perfil:</strong> encargada de compras.</p>
+          <p><strong>Edad referencial:</strong> 35 años.</p>
+          <p><strong>Objetivo:</strong> encontrar la mejor alternativa entre diferentes proveedores.</p>
+          <p><strong>Frustración:</strong> tener precios y cotizaciones dispersos.</p>
+          <p><strong>Motivación:</strong> ahorro y organización.</p>
+          <p><strong>Funcionalidad prioritaria:</strong> comparación y seguimiento.</p>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>Persona 3: Andrés</h3>
+          <p><strong>Perfil:</strong> propietario de vehículo.</p>
+          <p><strong>Edad referencial:</strong> 29 años.</p>
+          <p><strong>Objetivo:</strong> encontrar el repuesto adecuado sin complicaciones.</p>
+          <p><strong>Frustración:</strong> no comprender las descripciones técnicas.</p>
+          <p><strong>Motivación:</strong> confianza y claridad.</p>
+          <p><strong>Funcionalidad prioritaria:</strong> fichas detalladas y proceso sencillo.</p>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>Persona 4: Laura</h3>
+          <p><strong>Perfil:</strong> administradora de plataforma.</p>
+          <p><strong>Edad referencial:</strong> 38 años.</p>
+          <p><strong>Objetivo:</strong> mantener el inventario y los pedidos organizados.</p>
+          <p><strong>Frustración:</strong> errores al actualizar información manualmente.</p>
+          <p><strong>Motivación:</strong> control y eficiencia operativa.</p>
+          <p><strong>Funcionalidad prioritaria:</strong> panel administrativo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. COMPETENCIA -->
+
+    <h2 id="sec-6" class="research-section-title"><span>06</span>Análisis de competencia</h2>
+
+    <p>
+      Se comparan tres tipos de alternativas que una persona puede utilizar
+      para conseguir repuestos, identificando oportunidades de mejora para
+      Los Pits.
+    </p>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Alternativa</th>
+            <th scope="col">Fortalezas</th>
+            <th scope="col">Limitaciones</th>
+            <th scope="col">Oportunidad para Los Pits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Marketplaces generales</td>
+            <td>Amplia variedad de productos y vendedores.</td>
+            <td>La compatibilidad y disponibilidad pueden variar según el vendedor.</td>
+            <td>Organizar la búsqueda por categorías y características automotrices.</td>
+          </tr>
+          <tr>
+            <td>Tiendas especializadas en autopartes</td>
+            <td>Catálogo enfocado y conocimiento del sector.</td>
+            <td>La experiencia y las herramientas de seguimiento dependen de cada tienda.</td>
+            <td>Ofrecer una experiencia de compra unificada.</td>
+          </tr>
+          <tr>
+            <td>WhatsApp y catálogos PDF</td>
+            <td>Comunicación directa y atención personalizada.</td>
+            <td>La información puede quedar dispersa y requerir confirmaciones manuales.</td>
+            <td>Centralizar catálogo, pedidos y estados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Factores de diferenciación propuestos</h3>
+    <ul class="browser-default">
+      <li>Catálogo especializado en repuestos automotrices.</li>
+      <li>Información de disponibilidad visible.</li>
+      <li>Filtros para facilitar la búsqueda.</li>
+      <li>Información organizada de proveedores.</li>
+      <li>Proceso de pedido sencillo.</li>
+      <li>Consulta del estado del pedido.</li>
+      <li>Administración centralizada de inventario.</li>
+    </ul>
+
+    <!-- 7. MAPA DE EMPATÍA -->
+
+    <h2 id="sec-7" class="research-section-title"><span>07</span>Mapa de empatía</h2>
+
+    <p>
+      Se utiliza como referencia el perfil de Carlos, dueño de taller,
+      para representar sus necesidades durante la compra de repuestos.
+    </p>
+
+    <div class="row">
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>¿Qué piensa y siente?</h3>
+          <ul class="browser-default">
+            <li>Necesita atender a sus clientes a tiempo.</li>
+            <li>Le preocupa pedir una referencia equivocada.</li>
+            <li>Busca proveedores confiables.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>¿Qué ve?</h3>
+          <ul class="browser-default">
+            <li>Catálogos de distintos proveedores.</li>
+            <li>Precios y referencias diferentes.</li>
+            <li>Información de inventario que debe confirmar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>¿Qué dice y hace?</h3>
+          <ul class="browser-default">
+            <li>Consulta repuestos por mensajería.</li>
+            <li>Compara varias cotizaciones.</li>
+            <li>Confirma disponibilidad antes de comprar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col s12 m6">
+        <div class="card-panel">
+          <h3>¿Qué escucha?</h3>
+          <ul class="browser-default">
+            <li>Recomendaciones de otros talleres.</li>
+            <li>Comentarios sobre proveedores.</li>
+            <li>Opiniones de clientes sobre tiempos de entrega.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Esfuerzos y resultados esperados</h3>
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Esfuerzos y frustraciones</th>
+            <th scope="col">Resultados deseados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Consultar muchos proveedores.</td>
+            <td>Encontrar productos desde un solo catálogo.</td>
+          </tr>
+          <tr>
+            <td>No conocer el stock.</td>
+            <td>Consultar disponibilidad antes de pedir.</td>
+          </tr>
+          <tr>
+            <td>Desconocer el estado del pedido.</td>
+            <td>Consultar el seguimiento.</td>
+          </tr>
+          <tr>
+            <td>Confundirse con referencias.</td>
+            <td>Contar con descripciones claras.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8. VIAJE DEL USUARIO -->
+
+    <h2 id="sec-8" class="research-section-title"><span>08</span>Mapa del recorrido del usuario</h2>
+
+    <p>
+      Escenario: Carlos necesita comprar pastillas de freno para atender
+      un vehículo en su taller.
+    </p>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Etapa</th>
+            <th scope="col">Acción</th>
+            <th scope="col">Dificultad</th>
+            <th scope="col">Solución propuesta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Necesidad</td>
+            <td>Identifica el repuesto que requiere.</td>
+            <td>No conoce todas las referencias.</td>
+            <td>Categorías y descripciones claras.</td>
+          </tr>
+          <tr>
+            <td>2. Búsqueda</td>
+            <td>Explora el catálogo.</td>
+            <td>Demasiados productos.</td>
+            <td>Buscador y filtros.</td>
+          </tr>
+          <tr>
+            <td>3. Comparación</td>
+            <td>Revisa precio y proveedor.</td>
+            <td>Información poco organizada.</td>
+            <td>Fichas de producto completas.</td>
+          </tr>
+          <tr>
+            <td>4. Compra</td>
+            <td>Agrega el producto y registra el pedido.</td>
+            <td>Dudas al confirmar.</td>
+            <td>Resumen y confirmación visual.</td>
+          </tr>
+          <tr>
+            <td>5. Seguimiento</td>
+            <td>Consulta el estado del pedido.</td>
+            <td>No sabe si fue confirmado.</td>
+            <td>Consulta mediante código y correo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 9. ARQUITECTURA -->
+
+    <h2 id="sec-9" class="research-section-title"><span>09</span>Arquitectura de información</h2>
+
+    <p>La estructura propuesta para Los Pits es la siguiente:</p>
+
+    <ul class="browser-default">
+      <li><strong>Inicio:</strong> presentación y acceso a las funcionalidades.</li>
+      <li>
+        <strong>Catálogo:</strong>
+        <ul class="browser-default">
+          <li>Categorías de repuestos.</li>
+          <li>Búsqueda y filtros.</li>
+          <li>Resultados.</li>
+          <li>Ficha del producto.</li>
+          <li>Información del proveedor.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Compra:</strong>
+        <ul class="browser-default">
+          <li>Carrito.</li>
+          <li>Formulario de pedido.</li>
+          <li>Confirmación.</li>
+        </ul>
+      </li>
+      <li><strong>Mi pedido:</strong> consulta de estado y seguimiento.</li>
+      <li>
+        <strong>Administración:</strong>
+        <ul class="browser-default">
+          <li>Panel de métricas.</li>
+          <li>Gestión de pedidos.</li>
+          <li>Gestión de productos e inventario.</li>
+        </ul>
+      </li>
+      <li><strong>Información institucional:</strong> Nosotros, objetivos, avances, investigación y contacto.</li>
+    </ul>
+
+    <!-- 10. USABILIDAD -->
+
+    <h2 id="sec-10" class="research-section-title"><span>10</span>Pruebas de usabilidad</h2>
+
+    <p>
+      Se diseñó un escenario de prueba para evaluar si una persona puede
+      encontrar un producto, identificar un proveedor, agregarlo al carrito
+      y completar el registro del pedido.
+    </p>
+
+    <h3>Objetivo de la prueba</h3>
+    <p>
+      Evaluar la facilidad de navegación, comprensión de la información
+      y claridad del proceso de compra.
+    </p>
+
+    <h3>Tarea propuesta</h3>
+    <blockquote>
+      Encuentra unas pastillas de freno de un proveedor concreto, verifica
+      la información del producto, agrégalas al carrito y finaliza el
+      registro del pedido.
+    </blockquote>
+
+    <h3>Condiciones de la prueba</h3>
+    <ul class="browser-default">
+      <li>5 participantes.</li>
+      <li>El mismo escenario para todos.</li>
+      <li>Un dispositivo de navegación de escritorio como referencia.</li>
+      <li>Registro de tiempo y resultado de la tarea.</li>
+      <li>Identificación de dificultades y oportunidades de mejora.</li>
+    </ul>
+
+    <h3>Resultados individuales</h3>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Usuario</th>
+            <th scope="col">Resultado</th>
+            <th scope="col">Tiempo</th>
+            <th scope="col">Dificultad</th>
+            <th scope="col">Mejora propuesta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>U1</td>
+            <td>Completada</td>
+            <td>2 min 45 s</td>
+            <td>No identificó el filtro de proveedor al primer intento.</td>
+            <td>Hacer más visible el filtro.</td>
+          </tr>
+          <tr>
+            <td>U2</td>
+            <td>Completada</td>
+            <td>3 min 10 s</td>
+            <td>Dudó sobre si el producto se había agregado.</td>
+            <td>Mostrar confirmación y contador del carrito.</td>
+          </tr>
+          <tr>
+            <td>U3</td>
+            <td>Completada</td>
+            <td>2 min 20 s</td>
+            <td>No se identificaron obstáculos importantes.</td>
+            <td>Mantener la estructura de navegación.</td>
+          </tr>
+          <tr>
+            <td>U4</td>
+            <td>Parcial</td>
+            <td>4 min 05 s</td>
+            <td>No encontró fácilmente el proveedor solicitado.</td>
+            <td>Destacar proveedor en filtros y resultados.</td>
+          </tr>
+          <tr>
+            <td>U5</td>
+            <td>Completada</td>
+            <td>3 min 35 s</td>
+            <td>Tuvo dudas al completar el formulario.</td>
+            <td>Agregar instrucciones y ejemplos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Indicadores</h3>
+
+    <div class="row">
+      <div class="col s12 m6">
+        <div class="card-panel center-align">
+          <h4>80 %</h4>
+          <p>Tasa de finalización de tareas</p>
+          <p>4 de 5 tareas completadas.</p>
+        </div>
+      </div>
+      <div class="col s12 m6">
+        <div class="card-panel center-align">
+          <h4>3 min 11 s</h4>
+          <p>Tiempo promedio</p>
+          <p>Calculado sobre las cinco sesiones.</p>
+        </div>
+      </div>
+      <div class="col s12 m6">
+        <div class="card-panel center-align">
+          <h4>1 de 5</h4>
+          <p>Tareas parciales</p>
+          <p>El participante no completó todo el flujo.</p>
+        </div>
+      </div>
+      <div class="col s12 m6">
+        <div class="card-panel center-align">
+          <h4>4</h4>
+          <p>Principales dificultades</p>
+          <p>Filtros, carrito, proveedor y formulario.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Interpretación</h3>
+    <p>
+      Cuatro de los cinco participantes completaron la tarea. El principal
+      obstáculo estuvo relacionado con la identificación del proveedor y los
+      filtros de búsqueda. También se identificaron dudas durante la
+      confirmación del carrito y el diligenciamiento del formulario.
+    </p>
+    <p>
+      El 80 % refleja el desempeño observado en las cinco sesiones de
+      evaluación y orienta los ajustes prioritarios del flujo.
+    </p>
+
+    <!-- 11. HALLAZGOS -->
+
+    <h2 id="sec-11" class="research-section-title"><span>11</span>Hallazgos y problemas identificados</h2>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Hallazgo</th>
+            <th scope="col">Evidencia</th>
+            <th scope="col">Impacto</th>
+            <th scope="col">Prioridad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dificultad para conocer el stock.</td>
+            <td>8 de 10 respuestas.</td>
+            <td>Puede generar consultas adicionales y pérdida de tiempo.</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Necesidad de comparar proveedores.</td>
+            <td>9 de 10 respuestas.</td>
+            <td>Puede dificultar la decisión de compra.</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Necesidad de seguimiento.</td>
+            <td>8 de 10 respuestas.</td>
+            <td>Puede generar incertidumbre después de comprar.</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Filtros poco visibles.</td>
+            <td>Observaciones U1 y U4.</td>
+            <td>Mayor tiempo para encontrar productos.</td>
+            <td>Alta</td>
+          </tr>
+          <tr>
+            <td>Confirmación del carrito poco evidente.</td>
+            <td>Observación U2.</td>
+            <td>Dudas sobre el registro de productos.</td>
+            <td>Media</td>
+          </tr>
+          <tr>
+            <td>Formulario poco orientativo.</td>
+            <td>Observación U5.</td>
+            <td>Errores o abandono del proceso.</td>
+            <td>Media</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 12. MEJORAS -->
+
+    <h2 id="sec-12" class="research-section-title"><span>12</span>Propuestas de mejora</h2>
+
+    <div class="tabla-scroll">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Mejora</th>
+            <th scope="col">Acción propuesta</th>
+            <th scope="col">Prioridad</th>
+            <th scope="col">Criterio de aceptación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Filtros de búsqueda</td>
+            <td>Ubicar filtros de proveedor y categoría en una zona visible.</td>
+            <td>Alta</td>
+            <td>El usuario puede identificar y utilizar los filtros sin ayuda.</td>
+          </tr>
+          <tr>
+            <td>Disponibilidad</td>
+            <td>Mostrar claramente el estado del inventario.</td>
+            <td>Alta</td>
+            <td>La disponibilidad se distingue en los resultados y fichas.</td>
+          </tr>
+          <tr>
+            <td>Información del producto</td>
+            <td>Organizar referencia, descripción, precio y proveedor.</td>
+            <td>Alta</td>
+            <td>La información principal se encuentra fácilmente.</td>
+          </tr>
+          <tr>
+            <td>Carrito</td>
+            <td>Mostrar confirmación visual al agregar productos.</td>
+            <td>Alta</td>
+            <td>El usuario reconoce que el producto fue agregado.</td>
+          </tr>
+          <tr>
+            <td>Formulario</td>
+            <td>Incluir etiquetas, instrucciones y validaciones claras.</td>
+            <td>Media</td>
+            <td>Los campos indican qué información debe ingresar.</td>
+          </tr>
+          <tr>
+            <td>Seguimiento</td>
+            <td>Mostrar estados comprensibles del pedido.</td>
+            <td>Alta</td>
+            <td>El usuario puede consultar el estado mediante los datos requeridos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+
+    <!-- Accesibilidad e inclusión: contenido conservado desde main -->
+    <h2>Accesibilidad e inclusión</h2>
+    <p>El sitio incluye barra de accesibilidad (tamaño de texto y contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. La revisión con <strong>Lighthouse</strong> (modo celular, mediana de 3 corridas) reportó accesibilidad entre 95 y 100 en las seis páginas principales, buenas prácticas 100, SEO 100 y rendimiento entre 93 y 98 después de optimizar imágenes y fuentes. Quedan por corregir algunos contrastes de color. Detalle y reportes en <code>docs/RENDIMIENTO.md</code> y <code>docs/lighthouse/</code>; conviene contrastar estos valores con los reportes antes de presentarlos como resultados verificados.</p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="page-footer red darken-3">
+  <div class="container">
+    <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
+    <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/accesibilidad.js"></script>
 </body>
 </html>
