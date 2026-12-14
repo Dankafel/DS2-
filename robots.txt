@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
-Sitemap: https://EJEMPLO.com/sitemap.xml
+Sitemap: https://ds2-ezx8.onrender.com/sitemap.xml
