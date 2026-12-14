@@ -145,8 +145,8 @@ function crearRepositorio(db, ahora = () => new Date()) {
       });
       const codigo = codigoSiguiente();
       const t = iso();
-      const r = db.prepare('INSERT INTO pedidos (codigo,cliente,contacto,estado,total,dias_entrega,creado,actualizado) VALUES (?,?,?,?,?,?,?,?)')
-        .run(codigo, cliente, contacto, 'pendiente', total, dias, t, t);
+      const r = db.prepare('INSERT INTO pedidos (codigo,cliente_id,cliente,contacto,estado,total,dias_entrega,creado,actualizado) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(codigo, cliente_id, cliente, contacto, 'pendiente', total, dias, t, t);
       const insL = db.prepare('INSERT INTO lineas (pedido_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)');
       const desc = db.prepare('UPDATE productos SET stock = stock - ? WHERE id = ?');
       for (const d of detalle) {
