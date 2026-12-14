@@ -15,9 +15,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261214-menu-mas">
+  <link rel="stylesheet" href="css/style.css?v=20261214-home-nav">
   <link rel="stylesheet" href="css/accesibilidad.css">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <style>
+    /* Solo en Inicio: reserva una columna real para la marca y evita que
+       el menú largo se pinte encima de "Los Pits". */
+    @media (min-width: 993px) {
+      body nav .nav-wrapper.container {
+        display: grid !important;
+        grid-template-columns: 190px minmax(0, 1fr) !important;
+        column-gap: 14px !important;
+        align-items: center !important;
+      }
+      body nav .nav-wrapper.container > a.brand-logo {
+        position: static !important;
+        left: auto !important;
+        transform: none !important;
+        width: 190px !important;
+        min-width: 190px !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        white-space: nowrap !important;
+      }
+      body nav ul#menu-principal {
+        float: none !important;
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+      }
+      body nav ul#menu-principal > li { flex: 0 0 auto !important; }
+    }
+  </style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
