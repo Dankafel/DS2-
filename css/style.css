@@ -204,3 +204,20 @@ nav .sidenav-trigger { margin: 0 4px; }
 /* El menú lateral y su fondo oscuro quedan por encima del botón de accesibilidad (z-index 9999) */
 .sidenav-overlay { z-index: 10001; }
 .sidenav { z-index: 10002; }
+
+
+/* Navegación ampliada: conserva la identidad visual y acomoda las 12 secciones. */
+nav .nav-wrapper.container { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+nav .brand-logo { position:relative; left:auto; transform:none; flex:0 0 auto; display:flex; align-items:center; }
+nav ul#menu-principal { display:flex; flex:1 1 auto; justify-content:flex-end; align-items:center; min-width:0; white-space:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
+nav ul#menu-principal li { flex:0 0 auto; }
+nav ul#menu-principal li a.nav-icon-link { gap:3px; padding:0 6px; font-size:12px; }
+nav ul#menu-principal li a.nav-icon-link i.material-icons { font-size:17px; }
+nav ul#menu-principal::-webkit-scrollbar { height:3px; }
+footer .footer-tools { margin:0 0 .5rem; }
+@media (min-width:993px) and (max-width:1200px) {
+  nav .brand-logo .brand-nombre { font-size:22px; margin-left:6px; }
+  nav .brand-logo img { width:40px; height:40px; }
+  nav ul#menu-principal li a.nav-icon-link { padding:0 4px; font-size:11px; }
+  nav ul#menu-principal li a.nav-icon-link i.material-icons { font-size:15px; }
+}
