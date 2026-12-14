@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var POR_PAGINA = 6;
   var estado = { pagina: 1, texto: '', categorias: [], proveedores: [], soloDisponibles: false, material: '', actual: null };
   var carrito = {};   // id -> cantidad
+  var enviandoPedido = false;
   var pedidos = 0;
   var clienteToken = null, clienteActual = null;
   try { clienteToken = localStorage.getItem('lp_cliente_token'); clienteActual = JSON.parse(localStorage.getItem('lp_cliente') || 'null'); } catch (e) { clienteToken = null; clienteActual = null; }
@@ -201,6 +202,13 @@ document.addEventListener('DOMContentLoaded', function () {
     actualizarCarrito(); pintarCarrito();
   });
   $('c-vaciar').addEventListener('click', function () { carrito = {}; actualizarCarrito(); pintarCarrito(); aviso('Carrito vaciado'); });
+  $('c-seguir').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('c-ok').hidden = true; $('c-contenido').hidden = false;
+    $('c-errores').hidden = true; $('c-auth-error').textContent = '';
+    irA(1);
+    cargarProductos().catch(function () {});
+  });
   $('c-datos').addEventListener('submit', function (e) { e.preventDefault(); });
 
   function pintarCuenta() {
@@ -234,7 +242,8 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (r) {
         if (!r.ok) throw new Error(r.j.error && r.j.error.mensaje || 'No fue posible iniciar sesión.');
         clienteToken = r.j.token; clienteActual = r.j.cliente;
-        try { localStorage.setItem('lp_cliente_token', clienteToken); localStorage.setItem('lp_cliente', JSON.stringify(clienteActual)); } catch (e) {}
+        try { localStorage.setItem('lp_cliente_token', clienteToken); localStorage.setItem('lp_cliente', JSON.stringify(clienteActual)); }
+        catch (e) { $('c-auth-error').textContent = 'La cuenta se creó, pero el navegador no permitió guardar la sesión. Inicia sesión de nuevo cuando regreses.'; }
         $('c-auth-error').textContent = '';
         $('c-auth-password').value = '';
         pintarCuenta(); pintarCarrito();
@@ -250,6 +259,19 @@ document.addEventListener('DOMContentLoaded', function () {
     pintarCuenta(); pintarCarrito();
   });
   pintarCuenta();
+  // Comprueba la sesión guardada en el servidor al volver a abrir la página.
+  if (clienteToken && clienteActual) {
+    fetch('/api/clientes/pedidos', { headers: { Authorization: 'Bearer ' + clienteToken } })
+      .then(function (r) { if (r.status === 401) throw new Error('sesion'); if (!r.ok) throw new Error('red'); return r.json(); })
+      .catch(function (e) {
+        if (e.message === 'sesion') {
+          clienteToken = null; clienteActual = null;
+          try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (x) {}
+          pintarCuenta(); pintarCarrito();
+          $('c-auth-error').textContent = 'Tu sesión venció. Inicia sesión con tu correo y contraseña para continuar.';
+        }
+      });
+  }
   function mostrarErrores(lista) {
     var c = $('c-errores');
     c.innerHTML = lista.length ? '<ul>' + lista.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '';
@@ -257,8 +279,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (lista.length) c.focus({ preventScroll: true });
   }
   $('c-finalizar').addEventListener('click', function () {
-    var ids = Object.keys(carrito); if (!ids.length) return;
-    var boton = this; boton.disabled = true;
+    var ids = Object.keys(carrito); if (!ids.length || enviandoPedido) return;
+    var boton = this; enviandoPedido = true; boton.disabled = true;
     var cuerpo = {
       cliente: $('c-cliente').value, contacto: $('c-correo').value,
       lineas: ids.map(function (k) { return { producto_id: Number(k), cantidad: carrito[k] }; })
@@ -277,12 +299,13 @@ document.addEventListener('DOMContentLoaded', function () {
         $('c-ok-texto').textContent = 'Pedido ' + ped.codigo + ': ' + ped.lineas.length + (ped.lineas.length === 1 ? ' producto' : ' productos') +
           ' por ' + pesos(ped.total) + '. Entrega estimada en ' + ped.dias_entrega + ' días hábiles. Puedes consultar este pedido y los anteriores en la sección Mi pedido de tu cuenta.';
         $('c-seguir').href = 'pedido.html';
-        carrito = {}; actualizarCarrito(); cargarProductos();
+        carrito = {}; actualizarCarrito();
+        cargarProductos().catch(function () { aviso('Pedido guardado. No se pudo actualizar el inventario; vuelve a cargar el catálogo.'); });
         $('c-contenido').hidden = true; $('c-ok').hidden = false;
         dispositivo.scrollTop = 0; $('c-ok-titulo').focus({ preventScroll: true });
       })
       .catch(function () { mostrarErrores(['No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.']); })
-      .then(function () { boton.disabled = !Object.keys(carrito).length; });
+      .then(function () { enviandoPedido = false; boton.disabled = !Object.keys(carrito).length || !clienteToken; });
   });
 
   // ---- Vista de celular ----
