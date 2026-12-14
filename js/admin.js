@@ -32,7 +32,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function cargar() {
     api('/api/admin/metricas').then(function (m) {
-      var estados = (m.pedidos_por_estado || []).reduce(function (acc, x) { acc[x.estado] = x.n; return acc; }, {});\n      var tarjetas = [['Pedidos totales', m.pedidos_total], ['Pendientes', estados.pendiente || 0], ['Confirmados', estados.confirmado || 0], ['Entregados', estados.entregado || 0], ['Ingresos confirmados', pesos(m.ingresos_cop)], ['Tasa de entrega', Math.round(m.tasa_entrega * 100) + ' %'], ['Tasa de cancelación', Math.round(m.tasa_cancelacion * 100) + ' %'], ['Productos con stock ≤ 5', (m.stock_bajo || []).length]];
+      var estados = (m.pedidos_por_estado || []).reduce(function (acc, x) { acc[x.estado] = x.n; return acc; }, {});
+      var tarjetas = [['Pedidos totales', m.pedidos_total], ['Pendientes', estados.pendiente || 0], ['Confirmados', estados.confirmado || 0], ['Entregados', estados.entregado || 0], ['Ingresos confirmados', pesos(m.ingresos_cop)], ['Tasa de entrega', Math.round(m.tasa_entrega * 100) + ' %'], ['Tasa de cancelación', Math.round(m.tasa_cancelacion * 100) + ' %'], ['Productos con stock ≤ 5', (m.stock_bajo || []).length]];
       $('a-metricas').innerHTML = tarjetas.map(function (t) { return '<div class="col s6 m4 l2"><div class="metrica">' + esc(t[0]) + '<strong>' + esc(t[1]) + '</strong></div></div>'; }).join('');
     }).catch(function (e) { aviso(e.message); });
     api('/api/admin/pedidos').then(function (l) {
