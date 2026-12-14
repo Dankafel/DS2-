@@ -340,16 +340,6 @@
     });
   }
 
-  // Respaldo delegado por si el pie de página se renderiza después.
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    var button = target && target.closest ? target.closest('#btn-idioma') : null;
-    if (!button) return;
-    if (button.dataset.lpBound === '1') return;
-    event.preventDefault();
-    setLanguage(lang === 'es' ? 'en' : 'es');
-  }, true);
-
   window.LP_I18N = {
     setLanguage: setLanguage,
     getLanguage: function () { return lang; },
