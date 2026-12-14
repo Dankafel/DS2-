@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS clientes (
 CREATE TABLE IF NOT EXISTS pedidos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   codigo TEXT NOT NULL UNIQUE,
+  cliente_id INTEGER REFERENCES clientes(id),
   cliente TEXT NOT NULL,
   contacto TEXT NOT NULL,
   estado TEXT NOT NULL DEFAULT 'pendiente',
@@ -64,6 +65,10 @@ function abrirBase(archivo) {
   const db = new DatabaseSync(archivo);
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec(ESQUEMA);
+  const columnasPedido = db.prepare('PRAGMA table_info(pedidos)').all();
+  if (!columnasPedido.some((c) => c.name === 'cliente_id')) {
+    db.exec('ALTER TABLE pedidos ADD COLUMN cliente_id INTEGER REFERENCES clientes(id)');
+  }
   return db;
 }
 
