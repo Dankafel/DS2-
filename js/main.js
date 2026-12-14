@@ -1,4 +1,29 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Menú en celular y tablet: en pantallas de menos de 993 px los 8 enlaces no caben en la barra.
+  // Se arma un menú lateral copiando los enlaces del menú principal (así no se repiten en cada página).
+  var principal = document.getElementById('menu-principal');
+  var boton = document.querySelector('.sidenav-trigger');
+  if (principal && boton && window.M && M.Sidenav) {
+    var lateral = document.createElement('ul');
+    lateral.id = 'menu-movil';
+    lateral.className = 'sidenav';
+    lateral.setAttribute('aria-label', 'Menú de navegación');
+    lateral.innerHTML = principal.innerHTML;
+    document.body.appendChild(lateral);
+    M.Sidenav.init(lateral, {
+      onOpenEnd: function () {
+        boton.setAttribute('aria-expanded', 'true');
+        var primero = lateral.querySelector('a'); if (primero) primero.focus();
+      },
+      onCloseEnd: function () { boton.setAttribute('aria-expanded', 'false'); boton.focus(); }
+    });
+    // Cerrar con la tecla Escape
+    document.addEventListener('keydown', function (e) {
+      var menu = M.Sidenav.getInstance(lateral);
+      if (e.key === 'Escape' && menu && menu.isOpen) menu.close();
+    });
+  }
+
   // Objetivos: los tres quedan desplegados y se pueden cerrar uno por uno
   M.Collapsible.init(document.querySelectorAll('.collapsible'), { accordion: false });
 

@@ -9,12 +9,12 @@
 | Mensajes comprensibles | `reglas.js`, mostrados en carrito/panel | Hecho |
 | Persistencia | SQLite + volumen Docker | Hecho |
 | Decisiones y riesgos | `docs/DECISIONES.md` | Hecho |
-| Pruebas incl. integración | `tests/` (37) | Hecho |
-| CI con artefacto y control de calidad | `ci.yml`, `control-calidad.js` | Hecho (falta ejecutarlo en su repositorio de GitHub) |
-| Docker | `Dockerfile`, compose | Hecho (probar `docker build` en su máquina) |
+| Pruebas incl. integración | `tests/` (38) | Hecho |
+| CI con artefacto y control de calidad | `ci.yml`, `control-calidad.js`, PR #4 | Hecho y ejecutado en GitHub: verde con artefacto, rojo cuando falla el control R2 (sin artefacto) y verde de nuevo; ver `docs/CI-ARTEFACTOS.md` |
+| Docker | `Dockerfile`, compose | Hecho y verificado el 12-dic-2026: `docker build`, `docker run` y `docker compose up` arrancan; `/health` responde `ok`; un pedido descontó stock (25→22) y el valor se conservó al reiniciar el contenedor con el volumen |
 | Entrega continua, salud y logs | `cd.yml`, `/health`, logs JSON | Hecho (configurar entorno `produccion` con aprobadores) |
-| Git: ramas, commits, PR con revisión, participación de todos | `docs/GIT.md`, plantilla de PR | **Pendiente: hacerlo en GitHub** |
-| Propuesta (12 nov) y sustentación | — | Responsabilidad del equipo |
+| Git: ramas, commits, PR con revisión, participación de todos | `docs/GIT.md`, plantilla de PR, PR #1–#3 en GitHub | Hecho |
+| Sustentación (13–19 dic) | guion en `docs/ENTREGA-Y-OBSERVABILIDAD.md` | Responsabilidad del equipo |
 
 ## Proyecto Integrador I
 | Requisito | Evidencia | Estado |
@@ -24,9 +24,9 @@
 | Wireframes | `wireframe.html` (bocetos) | Hecho |
 | Prototipo interactivo en Figma/Adobe XD | — | **Pendiente: enlace de Figma** |
 | Pruebas de usabilidad con ≥ 5 usuarios | tabla en `investigacion.html` | **Pendiente: datos y fotos** |
-| Accesibilidad | `accesibilidad.css/js`, etiquetas, saltar al contenido, roles | Hecho (falta informe Lighthouse/WAVE) |
+| Accesibilidad | `accesibilidad.css/js`, etiquetas, saltar al contenido, roles | Hecho; Lighthouse 95–100 en `docs/RENDIMIENTO.md` (quedan algunos contrastes) |
 | HTML/CSS/JS responsivo | todo el sitio | Hecho |
-| Pruebas funcionales y de rendimiento | `npm test`; medir con Lighthouse y documentar | Funcional hecho; **rendimiento por documentar** |
+| Pruebas funcionales y de rendimiento | `npm test`; Lighthouse en `docs/RENDIMIENTO.md` y `docs/lighthouse/` | Hecho |
 | Guía de estilo | `justificacion.html` | Existente |
 | Marketing, sostenibilidad, monetización, métricas (≥3), ágil | `estrategia.html` | Hecho (agregar enlace del tablero) |
 | Seguridad básica | sesión firmada, límite de intentos, cabeceras, escape XSS, sin secretos | Hecho |

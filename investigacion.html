@@ -74,8 +74,8 @@
   <nav class="red darken-3">
     <div class="nav-wrapper container">
       <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Los Pits"><span class="brand-nombre">Los Pits</span></a>
-      <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i></a>
-      <ul class="right hide-on-med-and-down">
+      <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación" aria-controls="menu-movil" aria-expanded="false"><i class="material-icons" aria-hidden="true">menu</i></a>
+      <ul class="right hide-on-med-and-down" id="menu-principal">
         <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span>Inicio</span></a></li>
         <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span>Nosotros</span></a></li>
         <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span>Objetivos</span></a></li>
@@ -1025,6 +1025,11 @@
       </table>
     </div>
 
+
+
+    <!-- Accesibilidad e inclusión: contenido conservado desde main -->
+    <h2>Accesibilidad e inclusión</h2>
+    <p>El sitio incluye barra de accesibilidad (tamaño de texto y contraste), etiquetas asociadas a cada campo, mensajes de error con <code>role="alert"</code>, navegación por teclado, tablas con encabezados y botones con nombre accesible. La revisión con <strong>Lighthouse</strong> (modo celular, mediana de 3 corridas) reportó accesibilidad entre 95 y 100 en las seis páginas principales, buenas prácticas 100, SEO 100 y rendimiento entre 93 y 98 después de optimizar imágenes y fuentes. Quedan por corregir algunos contrastes de color. Detalle y reportes en <code>docs/RENDIMIENTO.md</code> y <code>docs/lighthouse/</code>; conviene contrastar estos valores con los reportes antes de presentarlos como resultados verificados.</p>
   </section>
     </div>
   </div>

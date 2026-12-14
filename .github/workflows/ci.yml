@@ -6,6 +6,10 @@ on:
 jobs:
   construir-y-probar:
     runs-on: ubuntu-latest
+    env:
+      # En un PR, github.sha es un commit de merge temporal que no existe en la rama;
+      # se usa el último commit de la rama para que el artefacto coincida con el código revisado.
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,12 +20,12 @@ jobs:
         run: npm run check
       - name: Construir artefacto
         run: npm run build
-        env: { GIT_COMMIT: "${{ github.sha }}" }
+        env: { GIT_COMMIT: "${{ env.COMMIT }}" }
       - name: Publicar artefacto identificable por commit
         uses: actions/upload-artifact@v4
         with:
-          name: los-pits-${{ github.sha }}
+          name: los-pits-${{ env.COMMIT }}
           path: dist/*.tar.gz
           if-no-files-found: error
       - name: Construir imagen Docker (verifica que el contenedor se arma)
-        run: docker build -t lospits:${{ github.sha }} .
+        run: docker build -t lospits:${{ env.COMMIT }} .
