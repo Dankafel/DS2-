@@ -23,7 +23,8 @@ function verificarClaveCliente(clave, almacenada) {
 function igual(a, b) { return crypto.timingSafeEqual(hash(a), hash(b)); }
 
 function crearAuth({ usuario, clave, secreto, duracionMs = 2 * 60 * 60 * 1000, ahora = () => Date.now() }) {
-  const activo = Boolean(clave && secreto);\n  const clientesActivo = Boolean(secreto);
+  const activo = Boolean(clave && secreto);
+  const clientesActivo = Boolean(secreto);
   const firmar = (p) => crypto.createHmac('sha256', secreto).update(p).digest('base64url');
 
   function login(u, c) {
