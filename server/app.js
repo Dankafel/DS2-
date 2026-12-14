@@ -71,6 +71,7 @@ function crearApp({ repo, config, log = crearLogger('info'), tasa, auth, limitar
     if (m === 'GET' && p === '/api/proveedores') return json(res, 200, repo.listarProveedores());
     if (m === 'GET' && p === '/api/tasa') return json(res, 200, await tasa.obtener());
     if (m === 'POST' && p === '/api/clientes/registro') {
+      if (!config.secretoToken) throw new ErrorNegocio('El sistema de cuentas no está configurado en el servidor.', 'CUENTAS_INACTIVAS', 503);
       const c = await leerCuerpo(req);
       const nombre = typeof c.nombre === 'string' ? c.nombre.trim() : '';
       const email = typeof c.email === 'string' ? c.email.trim().toLowerCase() : '';
@@ -82,6 +83,7 @@ function crearApp({ repo, config, log = crearLogger('info'), tasa, auth, limitar
       return json(res, 201, { token: auth.crearSesionCliente(cliente), cliente });
     }
     if (m === 'POST' && p === '/api/clientes/login') {
+      if (!config.secretoToken) throw new ErrorNegocio('El sistema de cuentas no está configurado en el servidor.', 'CUENTAS_INACTIVAS', 503);
       const c = await leerCuerpo(req);
       const email = typeof c.email === 'string' ? c.email.trim().toLowerCase() : '';
       const cliente = repo.obtenerClientePorCorreo(email);
