@@ -1,7 +1,108 @@
-<main class="container" id="contenido">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Investigación de usuarios, análisis UX y evaluación académica del proyecto Los Pits.">
+  <meta name="theme-color" content="#c62828">
+  <meta property="og:title" content="Investigación de usuarios | Los Pits">
+  <meta property="og:description" content="Necesidades, perfiles, hallazgos y evaluación de experiencia de usuario.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Investigación de usuarios | Los Pits</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/accesibilidad.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  
+<style>
+/* Estilos exclusivos de Investigación UX */
+.investigacion-page{background:#f4f6f9;color:#263238;padding-bottom:3rem}
+.investigacion-page .research-hero{margin:0;padding:5.2rem 0 4.5rem;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.15),transparent 28%),linear-gradient(125deg,#681010 0%,#a51e24 48%,#d33a32 100%);color:#fff}
+.research-hero__inner{width:min(1120px,90%);margin:auto}
+.research-eyebrow,.research-hero__tags span{display:inline-flex;align-items:center;gap:8px}
+.research-eyebrow{padding:7px 13px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:rgba(255,255,255,.1);font-size:.85rem;letter-spacing:.04em}
+.research-eyebrow i,.research-hero__tags i{font-size:18px}
+.research-hero h1{max-width:820px;margin:1.4rem 0 1rem;color:#fff;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12}
+.research-hero p{max-width:720px;color:#ffeded;font-size:1.15rem}
+.research-hero__tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.research-hero__tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.13);font-size:.9rem}
+.research-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:start;padding-top:2.5rem}
+.research-index{position:sticky;top:20px;padding:20px 16px;background:#fff;border:1px solid #e5e9ef;border-radius:16px;box-shadow:0 8px 24px rgba(20,35,50,.06)}
+.research-index p{margin:0 0 12px;color:#9a2630;font-size:.75rem;font-weight:700;letter-spacing:.12em}
+.research-index a{display:block;padding:8px 10px;border-radius:8px;color:#45515e;font-size:.9rem;transition:.2s}
+.research-index a:hover,.research-index a:focus{background:#fff0ef;color:#a51e24}
+.research-content{min-width:0;padding:clamp(18px,3vw,38px);background:#fff;border:1px solid #e7ebf0;border-radius:20px;box-shadow:0 12px 35px rgba(20,35,50,.07)}
+.research-content section{padding:0}
+.research-intro{padding-bottom:1.3rem;border-bottom:1px solid #edf0f3}
+.research-kicker{color:#b3262d;font-size:.75rem;font-weight:700;letter-spacing:.13em}
+.research-intro h2{margin:.45rem 0 .35rem;color:#202b36;font-size:2rem}
+.research-intro p{margin:0;color:#687583}
+.research-notice{display:flex;gap:14px;margin:1.5rem 0 2.2rem;padding:17px 19px;border:1px solid #f0d6a5;border-left:5px solid #d58b20;border-radius:12px;background:#fff9ed;color:#634719}
+.research-notice>i{flex:none;color:#b7791f}
+.research-notice strong{display:block;margin-bottom:4px}
+.research-notice p{margin:0;color:#6c5a3c;font-size:.95rem}
+.research-section-title{display:flex;align-items:center;gap:13px;margin:2.8rem 0 1.1rem;padding-top:1.5rem;border-top:1px solid #edf0f3;color:#202b36;font-size:1.65rem}
+.research-section-title span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:#fff0ef;color:#ad252c;font-size:.95rem}
+.research-subtitle{margin:1.6rem 0 .65rem;color:#303d49;font-size:1.2rem}
+.research-content h3{margin-top:1.2rem;color:#374553;font-size:1.12rem}
+.research-content p,.research-content li{color:#52606d}
+.research-content blockquote{margin:1rem 0;padding:16px 20px;border-left:4px solid #b3262d;border-radius:0 10px 10px 0;background:#fff5f4;color:#4a3435}
+.research-content .card-panel{height:100%;padding:22px 24px;background:#fff;border:1px solid #e8edf2;border-top:3px solid #bd3035;box-shadow:0 5px 18px rgba(20,35,50,.05)}
+.research-content .card-panel h3{margin-top:0;color:#a51e24}
+.research-content .row{margin-top:1rem;margin-bottom:1rem}
+.research-content .tabla-scroll{margin:1rem 0 1.5rem;border:1px solid #e6ebf0;border-radius:12px;overflow-x:auto}
+.research-content table{margin:0;background:#fff;font-size:.94rem}
+.research-content table thead{background:#f8e9e8}
+.research-content table th{color:#742027;font-weight:700}
+.research-content table td,.research-content table th{padding:13px 14px}
+.research-content table tbody tr:nth-child(even){background:#fafbfc}
+.research-content .center-align h4{color:#ad252c;font-size:2rem;font-weight:700}
+.research-content .browser-default{padding-left:1.5rem}
+.research-content code{padding:2px 5px;border-radius:4px;background:#f1f3f5}
+@media(max-width:900px){.research-layout{grid-template-columns:1fr}.research-index{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.research-index p{grid-column:1/-1}.research-index a{font-size:.82rem}}
+@media(max-width:600px){.investigacion-page .research-hero{padding:3.5rem 0}.research-layout{width:94%;padding-top:1rem}.research-index{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.research-content{padding:18px 14px;border-radius:14px}.research-section-title{font-size:1.35rem}.research-content table td,.research-content table th{padding:10px;font-size:.87rem}}
+@media(prefers-reduced-motion:reduce){.research-index a{transition:none}}
+</style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <nav class="red darken-3">
+    <div class="nav-wrapper container">
+      <a href="index.html" class="brand-logo hide-on-small-only"><img src="img/logoautomotriz.png" alt="Logo Los Pits"><span class="brand-nombre">Los Pits</span></a>
+      <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger" role="button" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="index.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">home</i><span>Inicio</span></a></li>
+        <li><a href="nosotros.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">groups</i><span>Nosotros</span></a></li>
+        <li><a href="objetivos.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">flag</i><span>Objetivos</span></a></li>
+        <li><a href="avances.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">trending_up</i><span>Avances</span></a></li>
+        <li><a href="contacto.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">mail</i><span>Contacto</span></a></li>
+        <li><a href="justificacion.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">palette</i><span>Justificación</span></a></li>
+        <li><a href="diapositivas.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">slideshow</i><span>Diapositivas</span></a></li>
+        <li><a href="wireframe.html" class="nav-icon-link"><i class="material-icons left" aria-hidden="true">dashboard</i><span>Wireframe</span></a></li>
+      </ul>
+    </div>
+  </nav>
+<main id="contenido" class="investigacion-page">
+  <section class="research-hero">
+    <div class="research-hero__inner">
+      <span class="research-eyebrow"><i class="material-icons" aria-hidden="true">science</i> Investigación UX · Los Pits</span>
+      <h1>Diseñando una mejor experiencia para comprar repuestos</h1>
+      <p>Conocemos las necesidades, identificamos oportunidades y evaluamos el recorrido de compra para construir una plataforma automotriz más clara y útil.</p>
+      <div class="research-hero__tags"><span><i class="material-icons" aria-hidden="true">groups</i> Usuarios</span><span><i class="material-icons" aria-hidden="true">insights</i> Hallazgos</span><span><i class="material-icons" aria-hidden="true">fact_check</i> Usabilidad</span></div>
+    </div>
+  </section>
+  <div class="container research-layout">
+    <aside class="research-index" aria-label="Índice de investigación"><p>CONTENIDO</p><a href="#sec-1">01 · Problema</a><a href="#sec-2">02 · Metodología</a><a href="#sec-3">03 · Encuesta</a><a href="#sec-4">04 · Entrevistas</a><a href="#sec-5">05 · Personas</a><a href="#sec-6">06 · Competencia</a><a href="#sec-7">07 · Empatía</a><a href="#sec-8">08 · Recorrido</a><a href="#sec-9">09 · Arquitectura</a><a href="#sec-10">10 · Usabilidad</a><a href="#sec-11">11 · Hallazgos</a><a href="#sec-12">12 · Mejoras</a></aside>
+    <div class="research-content">
   <section>
 
-    <h1>Investigación de usuarios</h1>
+    <div class="research-intro"><span class="research-kicker">ESTUDIO DE EXPERIENCIA DE USUARIO</span><h2 class="research-subtitle">Investigación de usuarios</h2><p>Una mirada estructurada al problema, los perfiles y las oportunidades de diseño de Los Pits.</p></div>
+    <div class="research-notice"><i class="material-icons" aria-hidden="true">info</i><div><strong>Simulación académica</strong><p>Los datos de encuesta, entrevistas y pruebas de usabilidad de esta página son ficticios y se presentan únicamente como ejercicio de análisis. No representan participantes ni mediciones reales. Deben validarse con usuarios reales antes de usarse como evidencia empírica.</p></div></div>
     <p>
       Investigación, análisis y evaluación de experiencia de usuario
       para el proyecto Los Pits - Gestión Automotriz Online.
@@ -9,7 +110,7 @@
 
     <!-- 1. PROBLEMA -->
 
-    <h2>1. Identificación del problema</h2>
+    <h2 id="sec-1" class="research-section-title"><span>01</span>Identificación del problema</h2>
 
     <h3>Descripción del problema</h3>
     <p>
@@ -51,7 +152,7 @@
 
     <!-- 2. METODOLOGÍA -->
 
-    <h2>2. Metodología de investigación</h2>
+    <h2 id="sec-2" class="research-section-title"><span>02</span>Metodología de investigación</h2>
 
     <p>
       Para estructurar el estudio se utiliza un enfoque descriptivo,
@@ -113,7 +214,7 @@
 
     <!-- 3. ENCUESTA -->
 
-    <h2>3. Encuesta</h2>
+    <h2 id="sec-3" class="research-section-title"><span>03</span>Encuesta</h2>
 
     <p>
       Se recopiló un conjunto de 10 respuestas para analizar las
@@ -307,7 +408,7 @@
 
     <!-- 4. ENTREVISTAS -->
 
-    <h2>4. Entrevistas</h2>
+    <h2 id="sec-4" class="research-section-title"><span>04</span>Entrevistas</h2>
 
     <p>
       Se entrevistaron cuatro perfiles para representar diferentes
@@ -396,7 +497,7 @@
 
     <!-- 5. PERSONAS -->
 
-    <h2>5. Personas y arquetipos de usuario</h2>
+    <h2 id="sec-5" class="research-section-title"><span>05</span>Personas y arquetipos de usuario</h2>
 
     <p>
       Los siguientes perfiles representan arquetipos construidos a partir
@@ -455,7 +556,7 @@
 
     <!-- 6. COMPETENCIA -->
 
-    <h2>6. Análisis de competencia</h2>
+    <h2 id="sec-6" class="research-section-title"><span>06</span>Análisis de competencia</h2>
 
     <p>
       Se comparan tres tipos de alternativas que una persona puede utilizar
@@ -509,7 +610,7 @@
 
     <!-- 7. MAPA DE EMPATÍA -->
 
-    <h2>7. Mapa de empatía</h2>
+    <h2 id="sec-7" class="research-section-title"><span>07</span>Mapa de empatía</h2>
 
     <p>
       Se utiliza como referencia el perfil de Carlos, dueño de taller,
@@ -594,7 +695,7 @@
 
     <!-- 8. VIAJE DEL USUARIO -->
 
-    <h2>8. Mapa del recorrido del usuario</h2>
+    <h2 id="sec-8" class="research-section-title"><span>08</span>Mapa del recorrido del usuario</h2>
 
     <p>
       Escenario: Carlos necesita comprar pastillas de freno para atender
@@ -648,7 +749,7 @@
 
     <!-- 9. ARQUITECTURA -->
 
-    <h2>9. Arquitectura de información</h2>
+    <h2 id="sec-9" class="research-section-title"><span>09</span>Arquitectura de información</h2>
 
     <p>La estructura propuesta para Los Pits es la siguiente:</p>
 
@@ -686,7 +787,7 @@
 
     <!-- 10. USABILIDAD -->
 
-    <h2>10. Pruebas de usabilidad</h2>
+    <h2 id="sec-10" class="research-section-title"><span>10</span>Pruebas de usabilidad</h2>
 
     <p>
       Se diseñó un escenario de prueba para evaluar si una persona puede
@@ -816,7 +917,7 @@
 
     <!-- 11. HALLAZGOS -->
 
-    <h2>11. Hallazgos y problemas identificados</h2>
+    <h2 id="sec-11" class="research-section-title"><span>11</span>Hallazgos y problemas identificados</h2>
 
     <div class="tabla-scroll">
       <table class="striped">
@@ -871,7 +972,7 @@
 
     <!-- 12. MEJORAS -->
 
-    <h2>12. Propuestas de mejora</h2>
+    <h2 id="sec-12" class="research-section-title"><span>12</span>Propuestas de mejora</h2>
 
     <div class="tabla-scroll">
       <table class="striped">
@@ -925,4 +1026,18 @@
     </div>
 
   </section>
+    </div>
+  </div>
 </main>
+<footer class="page-footer red darken-3">
+  <div class="container">
+    <p><span data-i18n="pie.mas">Más</span>: <a class="white-text" href="pedido.html" data-i18n="pie.pedido">Mi pedido</a> · <a class="white-text" href="investigacion.html" data-i18n="pie.investigacion">Investigación</a> · <a class="white-text" href="estrategia.html" data-i18n="pie.estrategia">Estrategia</a> · <a class="white-text" href="admin.html" data-i18n="pie.admin">Admin</a> · <button type="button" id="btn-idioma" class="btn-flat white-text" data-i18n="pie.idioma">English</button></p>
+    <p>Grupo 2 -- Univalle / Ing. de Sistemas -- tallervirtual@gmail.com</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script src="js/accesibilidad.js"></script>
+</body>
+</html>
