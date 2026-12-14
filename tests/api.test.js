@@ -132,6 +132,7 @@ test('clientes: registro, inicio de sesión y pedidos privados de la cuenta', as
     const pedido = await s.pedir('/api/pedidos', { method: 'POST', headers: cab, body: ped([{ producto_id: 1, cantidad: 1 }]) });
     assert.equal(pedido.estado, 201);
     assert.equal((await s.pedir('/api/clientes/pedidos', { headers: cab })).cuerpo.length, 1);
+    assert.equal((await s.pedir('/api/admin/metricas', { headers: cab })).estado, 401, 'la sesión de cliente no puede acceder al panel admin');
     const login = await s.pedir('/api/clientes/login', { method: 'POST', body: { email: 'LAURA@CORREO.CO', password: 'clave-segura-123' } });
     assert.equal(login.estado, 200);
     const otra = await s.pedir('/api/clientes/registro', { method: 'POST', body: { nombre: 'Carlos Díaz', email: 'carlos@correo.co', password: 'otra-clave-123' } });
