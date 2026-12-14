@@ -2,3 +2,17 @@
 
 .wf-auth-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .wf-auth-acciones .btn, .wf-auth-acciones .btn-flat { margin: 0; }
+
+/* Formulario de cuenta: campos y mensajes legibles y separados en escritorio y móvil. */
+#c-auth-box{background:#fafafa;border:1px solid #e0e0e0;color:#212121;overflow:visible}
+#c-auth-box h3{margin:0 0 8px;font-size:22px;color:#212121}
+#c-auth-box p{color:#424242}
+#c-auth-box .input-field{margin:18px 0 12px;min-width:0}
+#c-auth-box .input-field input{box-sizing:border-box;width:100%;height:46px;margin:0;padding:0 12px;border:1px solid #9e9e9e;border-radius:9px;background:#fff;color:#212121;box-shadow:none}
+#c-auth-box .input-field input:focus{border:2px solid #c62828;box-shadow:none}
+#c-auth-box .input-field label{left:12px;color:#555}
+#c-auth-box .input-field label.active{transform:translateY(-25px) scale(.85);transform-origin:0 0;background:#fafafa;padding:0 4px}
+#c-auth-error{min-height:0;margin:4px 0 12px;font-weight:600}
+#c-auth-box [hidden],#c-datos[hidden],#c-ok[hidden],#c-contenido[hidden]{display:none!important}
+#c-finalizar:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){.wf-auth-acciones{align-items:stretch;flex-direction:column}.wf-auth-acciones .btn,.wf-auth-acciones .btn-flat{width:100%;text-align:center}#c-auth-box{padding:18px 14px}}
