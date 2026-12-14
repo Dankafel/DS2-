@@ -202,13 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
     actualizarCarrito(); pintarCarrito();
   });
   $('c-vaciar').addEventListener('click', function () { carrito = {}; actualizarCarrito(); pintarCarrito(); aviso('Carrito vaciado'); });
-  $('c-seguir').addEventListener('click', function (e) {
-    e.preventDefault();
-    $('c-ok').hidden = true; $('c-contenido').hidden = false;
-    $('c-errores').hidden = true; $('c-auth-error').textContent = '';
-    irA(1);
-    cargarProductos().catch(function () {});
-  });
+
   $('c-datos').addEventListener('submit', function (e) { e.preventDefault(); });
 
   function pintarCuenta() {
@@ -242,9 +236,10 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function (r) {
         if (!r.ok) throw new Error(r.j.error && r.j.error.mensaje || 'No fue posible iniciar sesión.');
         clienteToken = r.j.token; clienteActual = r.j.cliente;
+        var errorAlGuardar = false;
         try { localStorage.setItem('lp_cliente_token', clienteToken); localStorage.setItem('lp_cliente', JSON.stringify(clienteActual)); }
-        catch (e) { $('c-auth-error').textContent = 'La cuenta se creó, pero el navegador no permitió guardar la sesión. Inicia sesión de nuevo cuando regreses.'; }
-        $('c-auth-error').textContent = '';
+        catch (e) { errorAlGuardar = true; }
+        $('c-auth-error').textContent = errorAlGuardar ? 'La cuenta se creó, pero el navegador bloqueó el guardado automático. Inicia sesión con tu correo cuando regreses.' : '';
         $('c-auth-password').value = '';
         pintarCuenta(); pintarCarrito();
         aviso(modo === 'registro' ? 'Cuenta creada. Ya puedes finalizar tu pedido.' : 'Sesión iniciada. Ya puedes finalizar tu pedido.');
@@ -278,6 +273,12 @@ document.addEventListener('DOMContentLoaded', function () {
     c.hidden = !lista.length;
     if (lista.length) c.focus({ preventScroll: true });
   }
+  $('c-comprar-otro').addEventListener('click', function () {
+    $('c-ok').hidden = true; $('c-contenido').hidden = false;
+    $('c-errores').hidden = true;
+    irA(1);
+    cargarProductos().catch(function () {});
+  });
   $('c-finalizar').addEventListener('click', function () {
     var ids = Object.keys(carrito); if (!ids.length || enviandoPedido) return;
     var boton = this; enviandoPedido = true; boton.disabled = true;
