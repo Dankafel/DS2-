@@ -112,7 +112,9 @@ function crearRepositorio(db, ahora = () => new Date()) {
     try {
       const r = db.prepare('INSERT INTO clientes (nombre,email,password_hash,creado) VALUES (?,?,?,?)')
         .run(nombre, email, password_hash, iso());
-      return { id: Number(r.lastInsertRowid), nombre, email };
+      const id = Number(r.lastInsertRowid);
+      db.prepare('UPDATE pedidos SET cliente_id = ? WHERE LOWER(contacto) = LOWER(?) AND cliente_id IS NULL').run(id, email);
+      return { id, nombre, email };
     } catch (e) {
       if (String(e.message).includes('UNIQUE')) throw new ErrorNegocio('Ya existe una cuenta con ese correo. Inicia sesión.', 'CORREO_REGISTRADO', 409);
       throw e;
