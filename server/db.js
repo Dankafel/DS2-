@@ -24,9 +24,17 @@ CREATE TABLE IF NOT EXISTS productos (
   imagen TEXT NOT NULL,
   proveedor_id INTEGER NOT NULL REFERENCES proveedores(id)
 );
+CREATE TABLE IF NOT EXISTS clientes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL,
+  email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+  password_hash TEXT NOT NULL,
+  creado TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS pedidos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   codigo TEXT NOT NULL UNIQUE,
+  cliente_id INTEGER REFERENCES clientes(id),
   cliente TEXT NOT NULL,
   contacto TEXT NOT NULL,
   estado TEXT NOT NULL DEFAULT 'pendiente',
@@ -57,6 +65,10 @@ function abrirBase(archivo) {
   const db = new DatabaseSync(archivo);
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec(ESQUEMA);
+  const columnasPedido = db.prepare('PRAGMA table_info(pedidos)').all();
+  if (!columnasPedido.some((c) => c.name === 'cliente_id')) {
+    db.exec('ALTER TABLE pedidos ADD COLUMN cliente_id INTEGER REFERENCES clientes(id)');
+  }
   return db;
 }
 
@@ -96,6 +108,22 @@ function crearRepositorio(db, ahora = () => new Date()) {
   const obtenerProducto = (id) => aProducto(db.prepare(SELECT_PRODUCTO + ' WHERE p.id = ?').get(id));
   const listarProveedores = () => db.prepare('SELECT id, nombre FROM proveedores ORDER BY nombre').all();
 
+  function crearCliente({ nombre, email, password_hash }) {
+    try {
+      const r = db.prepare('INSERT INTO clientes (nombre,email,password_hash,creado) VALUES (?,?,?,?)')
+        .run(nombre, email, password_hash, iso());
+      const id = Number(r.lastInsertRowid);
+      db.prepare('UPDATE pedidos SET cliente_id = ? WHERE LOWER(contacto) = LOWER(?) AND cliente_id IS NULL').run(id, email);
+      return { id, nombre, email };
+    } catch (e) {
+      if (String(e.message).includes('UNIQUE')) throw new ErrorNegocio('Ya existe una cuenta con ese correo. Inicia sesión.', 'CORREO_REGISTRADO', 409);
+      throw e;
+    }
+  }
+  const obtenerClientePorCorreo = (email) => db.prepare('SELECT id,nombre,email,password_hash FROM clientes WHERE email = ? COLLATE NOCASE').get(email) || null;
+  const listarPedidosCliente = (clienteId) => db.prepare('SELECT * FROM pedidos WHERE cliente_id = ? ORDER BY id DESC').all(clienteId)
+    .map((p) => ({ ...p, lineas: lineasDe(p.id) }));
+
   function actualizarProducto(id, cambios) {
     const p = obtenerProducto(id);
     if (!p) throw new ErrorNegocio('El producto no existe.', 'PRODUCTO_NO_EXISTE', 404);
@@ -111,7 +139,7 @@ function crearRepositorio(db, ahora = () => new Date()) {
   }
 
   /** Crea el pedido de forma atómica: si una línea falla, no se descuenta nada. */
-  function crearPedido({ cliente, contacto, lineas }) {
+  function crearPedido({ cliente, contacto, lineas, cliente_id = null }) {
     db.exec('BEGIN IMMEDIATE');
     try {
       let total = 0; let dias = 0;
@@ -124,8 +152,8 @@ function crearRepositorio(db, ahora = () => new Date()) {
       });
       const codigo = codigoSiguiente();
       const t = iso();
-      const r = db.prepare('INSERT INTO pedidos (codigo,cliente,contacto,estado,total,dias_entrega,creado,actualizado) VALUES (?,?,?,?,?,?,?,?)')
-        .run(codigo, cliente, contacto, 'pendiente', total, dias, t, t);
+      const r = db.prepare('INSERT INTO pedidos (codigo,cliente_id,cliente,contacto,estado,total,dias_entrega,creado,actualizado) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(codigo, cliente_id, cliente, contacto, 'pendiente', total, dias, t, t);
       const insL = db.prepare('INSERT INTO lineas (pedido_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)');
       const desc = db.prepare('UPDATE productos SET stock = stock - ? WHERE id = ?');
       for (const d of detalle) {
@@ -187,7 +215,7 @@ function crearRepositorio(db, ahora = () => new Date()) {
 
   const baseViva = () => db.prepare('SELECT 1 AS ok').get().ok === 1;
 
-  return { listarProductos, obtenerProducto, listarProveedores, actualizarProducto, crearPedido, obtenerPedido, listarPedidos, cambiarEstado, metricas, baseViva };
+  return { listarProductos, obtenerProducto, listarProveedores, crearCliente, obtenerClientePorCorreo, listarPedidosCliente, actualizarProducto, crearPedido, obtenerPedido, listarPedidos, cambiarEstado, metricas, baseViva };
 }
 
 module.exports = { abrirBase, sembrar, crearRepositorio };

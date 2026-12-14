@@ -5,6 +5,41 @@ document.addEventListener('DOMContentLoaded', function () {
   var pesos = function (n) { return '$' + Number(n).toLocaleString('es-CO'); };
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var consulta = null, ultimo = null, temporizador = null;
+  var clienteToken = null;
+  try { clienteToken = localStorage.getItem('lp_cliente_token'); } catch (e) {}
+  function cargarPedidosCuenta() {
+    if (!clienteToken || !$('cuenta-pedidos')) return;
+    $('cuenta-pedidos').hidden = false;
+    $('form-pedido').hidden = true;
+    $('pedido-invitacion').hidden = true;
+    $('pedido-ayuda').hidden = true;
+    fetch('/api/clientes/pedidos', { headers: { Authorization: 'Bearer ' + clienteToken } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.j.error && r.j.error.mensaje || 'No pudimos validar tu sesión.');
+        var pedidos = r.j || [];
+        $('cuenta-cargando').textContent = pedidos.length ? '' : 'Todavía no tienes pedidos. Visita Comprar para elegir tus repuestos.';
+        $('lista-mis-pedidos').innerHTML = pedidos.map(function (ped) {
+          return '<article class="card-panel"><h3>Pedido ' + esc(ped.codigo) + '</h3><p><strong>Estado:</strong> ' + esc(ETIQUETA[ped.estado] || ped.estado) + '</p><p><strong>Total:</strong> ' + pesos(ped.total) + ' · <strong>Fecha:</strong> ' + esc((ped.creado || '').slice(0, 10)) + '</p><ul class="browser-default">' +
+            ped.lineas.map(function (l) { return '<li>' + Number(l.cantidad) + ' × ' + esc(l.nombre) + ' (' + esc(l.ref) + ')</li>'; }).join('') + '</ul></article>';
+        }).join('');
+      }).catch(function (e) {
+        $('cuenta-cargando').textContent = e.message;
+        if (/sesión|inicia sesión|validar/i.test(e.message)) {
+          clienteToken = null;
+          try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (x) {}
+          $('cuenta-pedidos').hidden = true; $('form-pedido').hidden = false; $('pedido-invitacion').hidden = false;
+          $('pedido-ayuda').hidden = false;
+        }
+      });
+  }
+  $('cuenta-salir').addEventListener('click', function () {
+    clienteToken = null;
+    try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (e) {}
+    $('cuenta-pedidos').hidden = true; $('form-pedido').hidden = false; $('pedido-invitacion').hidden = false; $('pedido-ayuda').hidden = false;
+  });
+  cargarPedidosCuenta();
+
   var p = new URLSearchParams(location.search);
   if (p.get('codigo')) $('codigo').value = p.get('codigo');
   M.updateTextFields();

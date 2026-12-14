@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var estado = { pagina: 1, texto: '', categorias: [], proveedores: [], soloDisponibles: false, material: '', actual: null };
   var carrito = {};   // id -> cantidad
   var pedidos = 0;
+  var clienteToken = null, clienteActual = null;
+  try { clienteToken = localStorage.getItem('lp_cliente_token'); clienteActual = JSON.parse(localStorage.getItem('lp_cliente') || 'null'); } catch (e) { clienteToken = null; clienteActual = null; }
 
   var $ = function (id) { return document.getElementById(id); };
   var pesos = function (n) { return '$' + n.toLocaleString('es-CO'); };
@@ -172,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function pintarCarrito() {
     var ids = Object.keys(carrito), cont = $('c-lista'), total = 0;
     $('c-n').textContent = totalItems();
-    $('c-finalizar').disabled = !ids.length;
+    $('c-finalizar').disabled = !ids.length || !clienteToken;
     $('c-vaciar').hidden = !ids.length;
     if (!ids.length) { cont.innerHTML = '<p class="wf-vacio">Tu carrito está vacío. Agrega productos desde el catálogo.</p>'; $('c-total').textContent = pesos(0); return; }
     cont.innerHTML = ids.map(function (k) {
@@ -200,6 +202,54 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   $('c-vaciar').addEventListener('click', function () { carrito = {}; actualizarCarrito(); pintarCarrito(); aviso('Carrito vaciado'); });
   $('c-datos').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  function pintarCuenta() {
+    var activa = !!(clienteToken && clienteActual);
+    $('c-auth-nombre').hidden = activa;
+    $('c-auth-email').hidden = activa;
+    $('c-auth-password').hidden = activa;
+    $('c-auth-nombre').parentNode.hidden = activa;
+    $('c-auth-email').parentNode.hidden = activa;
+    $('c-auth-password').parentNode.hidden = activa;
+    $('c-registrar').hidden = activa;
+    $('c-login').hidden = activa;
+    $('c-logout').hidden = !activa;
+    $('c-auth-activa').hidden = !activa;
+    $('c-auth-activa').textContent = activa ? 'Sesión iniciada como ' + clienteActual.nombre + ' (' + clienteActual.email + '). Tus pedidos quedarán asociados a esta cuenta.' : '';
+    $('c-datos').hidden = !activa;
+    $('c-cliente').value = activa ? clienteActual.nombre : '';
+    $('c-correo').value = activa ? clienteActual.email : '';
+    $('c-cliente').readOnly = activa;
+    $('c-correo').readOnly = activa;
+    $('c-finalizar').disabled = !Object.keys(carrito).length || !activa;
+  }
+  function autenticarCliente(modo) {
+    var body = { email: $('c-auth-email').value.trim(), password: $('c-auth-password').value };
+    if (modo === 'registro') body.nombre = $('c-auth-nombre').value.trim();
+    var boton = modo === 'registro' ? $('c-registrar') : $('c-login');
+    boton.disabled = true;
+    fetch('/api/clientes/' + (modo === 'registro' ? 'registro' : 'login'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.j.error && r.j.error.mensaje || 'No fue posible iniciar sesión.');
+        clienteToken = r.j.token; clienteActual = r.j.cliente;
+        try { localStorage.setItem('lp_cliente_token', clienteToken); localStorage.setItem('lp_cliente', JSON.stringify(clienteActual)); } catch (e) {}
+        $('c-auth-error').textContent = '';
+        $('c-auth-password').value = '';
+        pintarCuenta(); pintarCarrito();
+        aviso(modo === 'registro' ? 'Cuenta creada. Ya puedes finalizar tu pedido.' : 'Sesión iniciada. Ya puedes finalizar tu pedido.');
+      }).catch(function (e) { $('c-auth-error').textContent = e.message || 'No pudimos conectar con el servidor.'; })
+      .then(function () { boton.disabled = false; });
+  }
+  $('c-registrar').addEventListener('click', function () { autenticarCliente('registro'); });
+  $('c-login').addEventListener('click', function () { autenticarCliente('login'); });
+  $('c-logout').addEventListener('click', function () {
+    clienteToken = null; clienteActual = null;
+    try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (e) {}
+    pintarCuenta(); pintarCarrito();
+  });
+  pintarCuenta();
   function mostrarErrores(lista) {
     var c = $('c-errores');
     c.innerHTML = lista.length ? '<ul>' + lista.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '';
@@ -213,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function () {
       cliente: $('c-cliente').value, contacto: $('c-correo').value,
       lineas: ids.map(function (k) { return { producto_id: Number(k), cantidad: carrito[k] }; })
     };
-    fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
+    fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + clienteToken }, body: JSON.stringify(cuerpo) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         if (!r.ok) {
@@ -225,8 +275,8 @@ document.addEventListener('DOMContentLoaded', function () {
         mostrarErrores([]);
         var ped = r.j;
         $('c-ok-texto').textContent = 'Pedido ' + ped.codigo + ': ' + ped.lineas.length + (ped.lineas.length === 1 ? ' producto' : ' productos') +
-          ' por ' + pesos(ped.total) + '. Entrega estimada en ' + ped.dias_entrega + ' días hábiles. Guarda el código y el correo para consultar el estado.';
-        $('c-seguir').href = 'pedido.html?codigo=' + encodeURIComponent(ped.codigo);
+          ' por ' + pesos(ped.total) + '. Entrega estimada en ' + ped.dias_entrega + ' días hábiles. Puedes consultar este pedido y los anteriores en la sección Mi pedido de tu cuenta.';
+        $('c-seguir').href = 'pedido.html';
         carrito = {}; actualizarCarrito(); cargarProductos();
         $('c-contenido').hidden = true; $('c-ok').hidden = false;
         dispositivo.scrollTop = 0; $('c-ok-titulo').focus({ preventScroll: true });

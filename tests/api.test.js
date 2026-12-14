@@ -119,3 +119,26 @@ test('una dirección malformada devuelve 400 y el servidor sigue vivo', async ()
     assert.equal((await s.pedir('/health')).estado, 200);
   } finally { await s.cerrar(); }
 });
+
+
+test('clientes: registro, inicio de sesión y pedidos privados de la cuenta', async () => {
+  const s = await levantar();
+  try {
+    const registro = await s.pedir('/api/clientes/registro', { method: 'POST', body: { nombre: 'Laura Pérez', email: 'laura@correo.co', password: 'clave-segura-123' } });
+    assert.equal(registro.estado, 201);
+    assert.ok(registro.cuerpo.token);
+    assert.equal(registro.cuerpo.cliente.email, 'laura@correo.co');
+    const cab = { Authorization: 'Bearer ' + registro.cuerpo.token };
+    const pedido = await s.pedir('/api/pedidos', { method: 'POST', headers: cab, body: ped([{ producto_id: 1, cantidad: 1 }]) });
+    assert.equal(pedido.estado, 201);
+    assert.equal((await s.pedir('/api/clientes/pedidos', { headers: cab })).cuerpo.length, 1);
+    assert.equal((await s.pedir('/api/admin/metricas', { headers: cab })).estado, 401, 'la sesión de cliente no puede acceder al panel admin');
+    const login = await s.pedir('/api/clientes/login', { method: 'POST', body: { email: 'LAURA@CORREO.CO', password: 'clave-segura-123' } });
+    assert.equal(login.estado, 200);
+    const otra = await s.pedir('/api/clientes/registro', { method: 'POST', body: { nombre: 'Carlos Díaz', email: 'carlos@correo.co', password: 'otra-clave-123' } });
+    assert.equal(otra.estado, 201);
+    assert.equal((await s.pedir('/api/clientes/pedidos', { headers: { Authorization: 'Bearer ' + otra.cuerpo.token } })).cuerpo.length, 0);
+    assert.equal((await s.pedir('/api/pedidos', { method: 'POST', headers: { Authorization: 'Bearer invalido' }, body: ped([{ producto_id: 2, cantidad: 1 }]) })).estado, 401);
+    assert.equal((await s.pedir('/api/clientes/registro', { method: 'POST', body: { nombre: 'Laura Pérez', email: 'laura@correo.co', password: 'clave-segura-123' } })).estado, 409);
+  } finally { await s.cerrar(); }
+});

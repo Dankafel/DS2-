@@ -45,7 +45,13 @@
 
   <section>
     <h1>Seguimiento de mi pedido</h1>
-    <p>Escribe el código que recibiste al finalizar el pedido (por ejemplo PED-1001) y el correo que usaste.</p>
+    <section id="cuenta-pedidos" class="card-panel" hidden aria-live="polite">
+      <div class="row" style="margin-bottom:0"><div class="col s12 m8"><h2>Mis pedidos</h2><p>Todos tus pedidos asociados a tu cuenta, con su estado actualizado.</p></div><div class="col s12 m4 right-align"><button type="button" id="cuenta-salir" class="btn-flat">Cerrar sesión</button></div></div>
+      <p id="cuenta-cargando" role="status">Cargando tus pedidos…</p>
+      <div id="lista-mis-pedidos"></div>
+    </section>
+    <p id="pedido-invitacion">¿Quieres consultar tus pedidos sin volver a escribir códigos? <a href="comprar.html">Inicia sesión o crea tu cuenta al comprar</a>.</p>
+    <p id="pedido-ayuda">Escribe el código que recibiste al finalizar el pedido (por ejemplo PED-1001) y el correo que usaste.</p>
     <form id="form-pedido" novalidate>
       <div class="input-field"><input id="codigo" type="text" autocomplete="off"><label for="codigo">Código del pedido</label></div>
       <div class="input-field"><input id="correo" type="email" autocomplete="email"><label for="correo">Correo</label></div>
@@ -74,7 +80,7 @@
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="js/i18n.js"></script>
-  <script src="js/main.js?v=20261214-catalogo20"></script><script src="js/pedido.js"></script>
+  <script src="js/main.js?v=20261214-catalogo20"></script><script src="js/pedido.js?v=20261214-cuenta-clientes"></script>
   <script src="js/accesibilidad.js"></script>
 </body>
 </html>
