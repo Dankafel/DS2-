@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('cuenta-pedidos').hidden = false;
     $('form-pedido').hidden = true;
     $('pedido-invitacion').hidden = true;
+    $('pedido-ayuda').hidden = true;
     fetch('/api/clientes/pedidos', { headers: { Authorization: 'Bearer ' + clienteToken } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
           clienteToken = null;
           try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (x) {}
           $('cuenta-pedidos').hidden = true; $('form-pedido').hidden = false; $('pedido-invitacion').hidden = false;
+          $('pedido-ayuda').hidden = false;
         }
       });
   }
