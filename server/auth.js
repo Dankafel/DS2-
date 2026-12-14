@@ -38,7 +38,8 @@ function crearAuth({ usuario, clave, secreto, duracionMs = 2 * 60 * 60 * 1000, a
 
   function crearSesionCliente(cliente) {
     if (!clientesActivo) return null;
-    const payload = b64(JSON.stringify({ rol: 'cliente', id: cliente.id, email: cliente.email, nombre: cliente.nombre, exp: ahora() + duracionMs }));
+    // La sesión de cliente dura 30 días para conservar el acceso entre visitas.
+    const payload = b64(JSON.stringify({ rol: 'cliente', id: cliente.id, email: cliente.email, nombre: cliente.nombre, exp: ahora() + 30 * 24 * 60 * 60 * 1000 }));
     return payload + '.' + firmar(payload);
   }
 
