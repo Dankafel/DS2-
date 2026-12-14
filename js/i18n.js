@@ -220,16 +220,8 @@
       btn.setAttribute('title', btn.getAttribute('aria-label'));
     }
   }
-  document.addEventListener('DOMContentLoaded', function () {
+  function iniciar() {
     apply();
-    var btn = document.getElementById('btn-idioma');
-    if (btn) btn.addEventListener('click', function () {
-      lang = lang === 'es' ? 'en' : 'es';
-      try { localStorage.setItem('lp_idioma', lang); } catch (e) {}
-      apply();
-      document.dispatchEvent(new CustomEvent('lp:idioma-cambiado', { detail: { idioma: lang } }));
-    });
-    // Traduce tarjetas, resultados y contenido que la aplicación agregue después de cargar.
     var observer = new MutationObserver(function (records) {
       records.forEach(function (record) {
         if (record.type === 'characterData') translateTextNode(record.target);
@@ -240,5 +232,16 @@
       });
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-  });
+  }
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest && event.target.closest('#btn-idioma');
+    if (!btn) return;
+    event.preventDefault();
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('lp_idioma', lang); } catch (e) {}
+    apply();
+    document.dispatchEvent(new CustomEvent('lp:idioma-cambiado', { detail: { idioma: lang } }));
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar, { once: true });
+  else iniciar();
 })();
