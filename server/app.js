@@ -101,6 +101,7 @@ function crearApp({ repo, config, log = crearLogger('info'), tasa, auth, limitar
       const datos = validarPedido(await leerCuerpo(req));
       const h = req.headers.authorization || '';
       const sesion = auth.verificarSesionCliente(h.startsWith('Bearer ') ? h.slice(7) : '');
+      if (h.startsWith('Bearer ') && !sesion) throw new ErrorNegocio('Tu sesión de cliente venció. Inicia sesión de nuevo.', 'NO_AUTORIZADO', 401);
       if (sesion) { datos.cliente = sesion.nombre; datos.contacto = sesion.email; datos.cliente_id = sesion.id; }
       const pedido = repo.crearPedido(datos);
       log.info('pedido_creado', { codigo: pedido.codigo, lineas: pedido.lineas.length, total: pedido.total });
