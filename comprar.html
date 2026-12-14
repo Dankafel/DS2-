@@ -128,7 +128,21 @@
               <div id="c-contenido">
                 <p>Nº de productos: <strong id="c-n">0</strong></p>
                 <div id="c-lista"></div>
-                <form id="c-datos" class="wf-datos" novalidate>
+                <div id="c-auth-box" class="card-panel wf-datos">
+                  <h3>Tu cuenta de Los Pits</h3>
+                  <p>Regístrate o inicia sesión para realizar la compra y consultar tus pedidos desde tu cuenta.</p>
+                  <div class="input-field"><input id="c-auth-nombre" type="text" autocomplete="name" maxlength="80"><label for="c-auth-nombre">Nombre completo</label></div>
+                  <div class="input-field"><input id="c-auth-email" type="email" autocomplete="email" maxlength="120"><label for="c-auth-email">Correo electrónico</label></div>
+                  <div class="input-field"><input id="c-auth-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"><label for="c-auth-password">Contraseña (mínimo 8 caracteres)</label></div>
+                  <p id="c-auth-error" class="red-text text-darken-3" role="alert"></p>
+                  <div class="wf-auth-acciones">
+                    <button type="button" id="c-registrar" class="btn black waves-effect">Crear cuenta</button>
+                    <button type="button" id="c-login" class="btn-flat">Ya tengo cuenta</button>
+                    <button type="button" id="c-logout" class="btn-flat" hidden>Cerrar sesión</button>
+                  </div>
+                  <p id="c-auth-activa" role="status" hidden></p>
+                </div>
+                <form id="c-datos" class="wf-datos" novalidate hidden>
                   <div class="input-field"><input id="c-cliente" type="text" autocomplete="name" maxlength="80"><label for="c-cliente">Nombre completo</label></div>
                   <div class="input-field"><input id="c-correo" type="email" autocomplete="email" maxlength="120"><label for="c-correo">Correo para el seguimiento</label></div>
                 </form>
