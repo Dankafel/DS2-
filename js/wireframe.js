@@ -29,6 +29,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function indiceFoto(p) { var m = String(p.imagen || '').match(/#(\d+)$/); return m ? Number(m[1]) : -1; }
+  function fotoSprite(p, extraClass) {
+    var i = indiceFoto(p);
+    if (i < 0) return '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy">';
+    var x = (i % 5) * 25, y = Math.floor(i / 5) * (100 / 3);
+    return '<div class="wf-foto-sprite ' + (extraClass || '') + '" role="img" aria-label="' + esc(p.nombre) + '" style="background-position:' + x + '% ' + y + '%"></div>';
+  }
+  function aplicarFoto(elemento, p) {
+    var i = indiceFoto(p);
+    if (i < 0) { elemento.style.backgroundImage = ''; elemento.src = p.imagen; elemento.alt = p.nombre; return; }
+    elemento.classList.add('wf-foto-sprite'); elemento.setAttribute('role','img'); elemento.setAttribute('aria-label',p.nombre);
+    elemento.style.backgroundPosition = (i % 5) * 25 + '% ' + (Math.floor(i / 5) * (100 / 3)) + '%';
+  }
   $('f-proveedores').addEventListener('change', function () { estado.proveedores = marcados('.f-proveedor'); estado.pagina = 1; render(); });
 
   // ---- Navegación entre pantallas ----
@@ -75,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     grilla.innerHTML = visibles.length ? visibles.map(function (p) {
       return '<div class="card producto">' +
-        '<div class="card-image"><img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy" width="200" height="200"></div>' +
+        '<div class="card-image">' + fotoSprite(p, 'wf-foto-card') + '</div>' +
         '<div class="card-content"><span class="card-title">' + esc(p.nombre) + '</span>' +
         '<p>' + p.categoria + ' · ' + p.material + '</p>' +
         '<p class="prov">' + esc(p.proveedor) + '</p>' +
@@ -122,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function abrirFicha(id) {
     var p = porId(id); estado.actual = id;
     $('p2-titulo').textContent = p.nombre;
-    $('f-img').src = p.imagen; $('f-img').alt = p.nombre;
+    aplicarFoto($('f-img'), p);
     $('f-precio').textContent = pesos(p.precio);
     $('f-usd').textContent = usd(p.precio);
     $('f-ref').textContent = p.ref;
@@ -174,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
     cont.innerHTML = ids.map(function (k) {
       var p = porId(Number(k)), sub = p.precio * carrito[k]; total += sub;
       return '<div class="wf-linea">' +
-        '<img src="' + p.imagen + '" alt="">' +
+        fotoSprite(p, 'wf-foto-linea') +
         '<div class="wf-linea-info"><strong>' + p.nombre + '</strong><span>Ref: ' + p.ref + '</span>' +
           '<div class="wf-cant-mini"><span class="et">Cant.:</span>' +
           '<button type="button" class="btn-flat wf-paso" data-acc="menos" data-id="' + k + '" aria-label="Disminuir cantidad de ' + p.nombre + '"><i class="material-icons" aria-hidden="true">remove</i></button>' +

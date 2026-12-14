@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var wire = principal.querySelector('a[href="wireframe.html"]');
     if (wire && wire.parentElement) wire.parentElement.before(comprar); else principal.appendChild(comprar);
   }
+  // Comprar debe quedar siempre inmediatamente después de Inicio.
+  var enlaceComprar = principal && principal.querySelector('a[href="comprar.html"]');
+  var enlaceInicio = principal && principal.querySelector('a[href="index.html"]');
+  if (enlaceComprar && enlaceInicio && enlaceInicio.parentElement.nextElementSibling !== enlaceComprar.parentElement) {
+    enlaceInicio.parentElement.after(enlaceComprar.parentElement);
+  }
   if (location.pathname.endsWith('/comprar.html')) {
     var enlaceComprar = principal && principal.querySelector('a[href="comprar.html"]');
     if (enlaceComprar) { enlaceComprar.parentElement.classList.add('active'); enlaceComprar.setAttribute('aria-current','page'); }

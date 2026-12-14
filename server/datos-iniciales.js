@@ -11,7 +11,7 @@ module.exports = [
     "stock": 25,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/filtro-aceite.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#0",
     "descripcion": "Filtro de aceite de alto flujo para motores de 4 cilindros. Retiene partículas y alarga la vida del motor."
   },
   {
@@ -24,7 +24,7 @@ module.exports = [
     "stock": 40,
     "dias": 3,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/bujia.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#1",
     "descripcion": "Bujía con electrodo de iridio y aislante cerámico. Encendido estable y menor consumo de combustible."
   },
   {
@@ -37,7 +37,7 @@ module.exports = [
     "stock": 12,
     "dias": 5,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/correa.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#2",
     "descripcion": "Correa reforzada con fibra para sincronizar el árbol de levas y el cigüeñal."
   },
   {
@@ -50,7 +50,7 @@ module.exports = [
     "stock": 0,
     "dias": 7,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/piston.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#3",
     "descripcion": "Pistón forjado con tres anillos, resistente a altas temperaturas y compresión."
   },
   {
@@ -63,7 +63,7 @@ module.exports = [
     "stock": 10,
     "dias": 3,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/disco-freno.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#4",
     "descripcion": "Disco ventilado con perforaciones que disipan el calor y mejoran la frenada en mojado."
   },
   {
@@ -76,7 +76,7 @@ module.exports = [
     "stock": 30,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/pastillas-freno.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#5",
     "descripcion": "Juego de pastillas cerámicas de bajo ruido y poco polvo. Incluye testigo de desgaste."
   },
   {
@@ -89,7 +89,7 @@ module.exports = [
     "stock": 0,
     "dias": 6,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/tambor-freno.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#6",
     "descripcion": "Tambor trasero de hierro fundido balanceado de fábrica."
   },
   {
@@ -102,7 +102,7 @@ module.exports = [
     "stock": 18,
     "dias": 2,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/manguera-freno.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#7",
     "descripcion": "Manguera flexible reforzada para el sistema hidráulico de frenos."
   },
   {
@@ -115,7 +115,7 @@ module.exports = [
     "stock": 8,
     "dias": 4,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/amortiguador.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#8",
     "descripcion": "Amortiguador hidráulico delantero. Mejora la estabilidad y el confort de marcha."
   },
   {
@@ -128,7 +128,7 @@ module.exports = [
     "stock": 14,
     "dias": 5,
     "proveedor": "Importadora Andina",
-    "imagen": "img/productos/resorte.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#9",
     "descripcion": "Resorte helicoidal de acero al cromo-silicio, con tratamiento anticorrosión."
   },
   {
@@ -141,7 +141,7 @@ module.exports = [
     "stock": 20,
     "dias": 3,
     "proveedor": "Repuestos del Valle",
-    "imagen": "img/productos/rotula.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#10",
     "descripcion": "Rótula inferior con guardapolvo incluido. Dirección precisa y sin holguras."
   },
   {
@@ -154,7 +154,112 @@ module.exports = [
     "stock": 35,
     "dias": 2,
     "proveedor": "Autopartes Pacífico",
-    "imagen": "img/productos/buje.svg",
+    "imagen": "img/productos/catalogo-sprite.webp#11",
     "descripcion": "Buje de caucho con camisa de acero que absorbe vibraciones del brazo de control."
+  }
+,
+  {
+    "ref": "MOT-013",
+    "nombre": "Filtro de aire de alto flujo",
+    "marca": "Motorplus",
+    "categoria": "Motor",
+    "material": "Papel filtrante",
+    "precio": 32000,
+    "stock": 28,
+    "dias": 2,
+    "proveedor": "Autopartes Pacífico",
+    "imagen": "img/productos/catalogo-sprite.webp#13",
+    "descripcion": "Filtro de aire plisado que retiene polvo y partículas para proteger el sistema de admisión."
+  },
+  {
+    "ref": "MOT-014",
+    "nombre": "Aceite sintético 5W-30 (1 galón)",
+    "marca": "Lubrimax",
+    "categoria": "Motor",
+    "material": "Aceite sintético",
+    "precio": 145000,
+    "stock": 22,
+    "dias": 2,
+    "proveedor": "Repuestos del Valle",
+    "imagen": "img/productos/catalogo-sprite.webp#15",
+    "descripcion": "Lubricante sintético multigrado para motores compatibles. Verifica siempre la viscosidad recomendada por el fabricante."
+  },
+  {
+    "ref": "MOT-015",
+    "nombre": "Radiador de refrigeración",
+    "marca": "Termoflow",
+    "categoria": "Motor",
+    "material": "Aluminio",
+    "precio": 285000,
+    "stock": 6,
+    "dias": 5,
+    "proveedor": "Importadora Andina",
+    "imagen": "img/productos/catalogo-sprite.webp#19",
+    "descripcion": "Radiador de aluminio para disipación térmica del sistema de refrigeración."
+  },
+  {
+    "ref": "FRE-016",
+    "nombre": "Juego de pastillas cerámicas premium",
+    "marca": "Frenotec",
+    "categoria": "Freno",
+    "material": "Cerámica",
+    "precio": 98000,
+    "stock": 16,
+    "dias": 3,
+    "proveedor": "Autopartes Pacífico",
+    "imagen": "img/productos/catalogo-sprite.webp#18",
+    "descripcion": "Juego de pastillas cerámicas para aplicaciones compatibles. Confirma referencia y dimensiones antes de comprar."
+  },
+  {
+    "ref": "ELE-017",
+    "nombre": "Batería 12V 60Ah",
+    "marca": "Voltmax",
+    "categoria": "Eléctrico",
+    "material": "Plomo-ácido",
+    "precio": 320000,
+    "stock": 9,
+    "dias": 2,
+    "proveedor": "Importadora Andina",
+    "imagen": "img/productos/catalogo-sprite.webp#12",
+    "descripcion": "Batería automotriz de 12 voltios y 60 Ah. Comprueba polaridad y dimensiones para tu vehículo."
+  },
+  {
+    "ref": "ELE-018",
+    "nombre": "Bujías de encendido (juego x4)",
+    "marca": "Motorplus",
+    "categoria": "Eléctrico",
+    "material": "Metal y cerámica",
+    "precio": 85000,
+    "stock": 18,
+    "dias": 2,
+    "proveedor": "Repuestos del Valle",
+    "imagen": "img/productos/catalogo-sprite.webp#1",
+    "descripcion": "Juego de cuatro bujías de encendido. Verifica el código térmico y la rosca compatibles con tu motor."
+  },
+  {
+    "ref": "CAR-019",
+    "nombre": "Faro delantero",
+    "marca": "LumenCar",
+    "categoria": "Carrocería",
+    "material": "Policarbonato",
+    "precio": 245000,
+    "stock": 5,
+    "dias": 6,
+    "proveedor": "Importadora Andina",
+    "imagen": "img/productos/catalogo-sprite.webp#14",
+    "descripcion": "Conjunto de faro delantero. La compatibilidad depende del modelo, año y versión del vehículo."
+  },
+  {
+    "ref": "ACC-020",
+    "nombre": "Juego de limpiaparabrisas",
+    "marca": "Visio",
+    "categoria": "Accesorios",
+    "material": "Caucho y acero",
+    "precio": 52000,
+    "stock": 24,
+    "dias": 2,
+    "proveedor": "Autopartes Pacífico",
+    "imagen": "img/productos/catalogo-sprite.webp#16",
+    "descripcion": "Juego de plumillas limpiaparabrisas. Mide las longitudes requeridas por tu vehículo."
   }
 ];

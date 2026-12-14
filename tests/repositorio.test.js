@@ -7,9 +7,9 @@ const { abrirBase, sembrar, crearRepositorio } = require('../server/db');
 function nuevo() { const db = abrirBase(':memory:'); sembrar(db); return crearRepositorio(db, () => new Date('2026-12-01T10:00:00Z')); }
 const cli = { cliente: 'Ana Ruiz', contacto: 'ana@correo.co' };
 
-test('catálogo inicial: 12 productos, 2 agotados', () => {
+test('catálogo inicial: 20 productos, 2 agotados', () => {
   const r = nuevo();
-  assert.equal(r.listarProductos().length, 12);
+  assert.equal(r.listarProductos().length, 20);
   assert.equal(r.listarProductos().filter((p) => !p.disponible).length, 2);
 });
 test('filtros combinan categoría y proveedor', () => {

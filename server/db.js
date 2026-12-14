@@ -61,22 +61,23 @@ function abrirBase(archivo) {
 }
 
 function sembrar(db) {
-  const { n } = db.prepare('SELECT COUNT(*) AS n FROM productos').get();
-  if (n > 0) return 0;
+  let nuevos = 0;
   const insProv = db.prepare('INSERT OR IGNORE INTO proveedores (nombre) VALUES (?)');
   const idProv = db.prepare('SELECT id FROM proveedores WHERE nombre = ?');
-  const ins = db.prepare(`INSERT INTO productos (ref,nombre,marca,categoria,material,precio,stock,dias_entrega,descripcion,imagen,proveedor_id)
+  const ins = db.prepare(`INSERT OR IGNORE INTO productos (ref,nombre,marca,categoria,material,precio,stock,dias_entrega,descripcion,imagen,proveedor_id)
                           VALUES (?,?,?,?,?,?,?,?,?,?,?)`);
+  const actualizaImagen = db.prepare('UPDATE productos SET imagen = ? WHERE ref = ?');
   db.exec('BEGIN');
   try {
     for (const p of datos) {
       insProv.run(p.proveedor);
       const prov = idProv.get(p.proveedor);
-      ins.run(p.ref, p.nombre, p.marca, p.categoria, p.material, p.precio, p.stock, p.dias, p.descripcion, p.imagen, prov.id);
+      nuevos += Number(ins.run(p.ref, p.nombre, p.marca, p.categoria, p.material, p.precio, p.stock, p.dias, p.descripcion, p.imagen, prov.id).changes);
+      actualizaImagen.run(p.imagen, p.ref);
     }
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
-  return datos.length;
+  return nuevos;
 }
 
 function crearRepositorio(db, ahora = () => new Date()) {
