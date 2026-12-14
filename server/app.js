@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const { ErrorNegocio, validarPedido, validarProducto } = require('./reglas');
-const { crearAuth, crearLimitador } = require('./auth');
+const { crearAuth, crearLimitador, hashClaveCliente, verificarClaveCliente } = require('./auth');
 const { crearLogger } = require('./logger');
 const { crearServicioTasa } = require('./tasa');
 
