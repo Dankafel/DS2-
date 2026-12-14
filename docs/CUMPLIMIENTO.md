@@ -31,7 +31,7 @@
 | Marketing, sostenibilidad, monetización, métricas (≥3), ágil | `estrategia.html` | Hecho (agregar enlace del tablero) |
 | Seguridad básica | sesión firmada, límite de intentos, cabeceras, escape XSS, sin secretos | Hecho |
 | Gestión de usuarios y panel con métricas | `admin.html` (un administrador) | Hecho (básico) |
-| i18n | botón ES/EN en el pie | Hecho (menú y pie) |
+| i18n | `js/i18n.js` y botón ES/EN en el pie | Parcial: el selector cambia navegación y pie entre ES/EN; el contenido principal de las páginas sigue en español y requiere traducción completa |
 | SEO | meta, `sitemap.xml`, `robots.txt` (cambiar `EJEMPLO.com`) | Hecho |
 | API externa | tasa de cambio | Hecho |
 | Notificaciones push | notificaciones del navegador al cambiar el estado | Parcial: Web Push real requiere claves VAPID |
