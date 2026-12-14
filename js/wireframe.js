@@ -29,19 +29,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function indiceFoto(p) { var m = String(p.imagen || '').match(/#(\d+)$/); return m ? Number(m[1]) : -1; }
   function fotoSprite(p, extraClass) {
-    var i = indiceFoto(p);
-    if (i < 0) return '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy">';
-    var x = (i % 5) * 25, y = Math.floor(i / 5) * (100 / 3);
-    return '<div class="wf-foto-sprite ' + (extraClass || '') + '" role="img" aria-label="' + esc(p.nombre) + '" style="background-position:' + x + '% ' + y + '%"></div>';
+    return '<img class="' + (extraClass || '') + '" src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy">';
   }
-  function aplicarFoto(elemento, p) {
-    var i = indiceFoto(p);
-    if (i < 0) { elemento.style.backgroundImage = ''; elemento.src = p.imagen; elemento.alt = p.nombre; return; }
-    elemento.classList.add('wf-foto-sprite'); elemento.setAttribute('role','img'); elemento.setAttribute('aria-label',p.nombre);
-    elemento.style.backgroundPosition = (i % 5) * 25 + '% ' + (Math.floor(i / 5) * (100 / 3)) + '%';
-  }
+  function aplicarFoto(elemento, p) { elemento.src = p.imagen; elemento.alt = p.nombre; }
   $('f-proveedores').addEventListener('change', function () { estado.proveedores = marcados('.f-proveedor'); estado.pagina = 1; render(); });
 
   // ---- Navegación entre pantallas ----
