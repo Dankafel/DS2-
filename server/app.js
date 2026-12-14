@@ -70,8 +70,38 @@ function crearApp({ repo, config, log = crearLogger('info'), tasa, auth, limitar
     }
     if (m === 'GET' && p === '/api/proveedores') return json(res, 200, repo.listarProveedores());
     if (m === 'GET' && p === '/api/tasa') return json(res, 200, await tasa.obtener());
+    if (m === 'POST' && p === '/api/clientes/registro') {
+      const c = await leerCuerpo(req);
+      const nombre = typeof c.nombre === 'string' ? c.nombre.trim() : '';
+      const email = typeof c.email === 'string' ? c.email.trim().toLowerCase() : '';
+      const password = typeof c.password === 'string' ? c.password : '';
+      if (nombre.length < 3 || nombre.length > 80) throw new ErrorNegocio('Escribe tu nombre completo (entre 3 y 80 caracteres).', 'DATOS_INVALIDOS', 400);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ErrorNegocio('Escribe un correo válido.', 'EMAIL_INVALIDO', 400);
+      if (password.length < 8 || password.length > 128) throw new ErrorNegocio('La contraseña debe tener al menos 8 caracteres.', 'CLAVE_INVALIDA', 400);
+      const cliente = repo.crearCliente({ nombre, email, password_hash: hashClaveCliente(password) });
+      return json(res, 201, { token: auth.crearSesionCliente(cliente), cliente });
+    }
+    if (m === 'POST' && p === '/api/clientes/login') {
+      const c = await leerCuerpo(req);
+      const email = typeof c.email === 'string' ? c.email.trim().toLowerCase() : '';
+      const cliente = repo.obtenerClientePorCorreo(email);
+      if (!cliente || !verificarClaveCliente(c.password || '', cliente.password_hash)) {
+        throw new ErrorNegocio('Correo o contraseña incorrectos.', 'CREDENCIALES', 401);
+      }
+      const perfil = { id: cliente.id, nombre: cliente.nombre, email: cliente.email };
+      return json(res, 200, { token: auth.crearSesionCliente(perfil), cliente: perfil });
+    }
+    if (m === 'GET' && p === '/api/clientes/pedidos') {
+      const h = req.headers.authorization || '';
+      const sesion = auth.verificarSesionCliente(h.startsWith('Bearer ') ? h.slice(7) : '');
+      if (!sesion) throw new ErrorNegocio('Inicia sesión para consultar tus pedidos.', 'NO_AUTORIZADO', 401);
+      return json(res, 200, repo.listarPedidosCliente(sesion.id));
+    }
     if (m === 'POST' && p === '/api/pedidos') {
       const datos = validarPedido(await leerCuerpo(req));
+      const h = req.headers.authorization || '';
+      const sesion = auth.verificarSesionCliente(h.startsWith('Bearer ') ? h.slice(7) : '');
+      if (sesion) { datos.cliente = sesion.nombre; datos.contacto = sesion.email; datos.cliente_id = sesion.id; }
       const pedido = repo.crearPedido(datos);
       log.info('pedido_creado', { codigo: pedido.codigo, lineas: pedido.lineas.length, total: pedido.total });
       return json(res, 201, pedido);
