@@ -34,6 +34,10 @@ npm start                   # http://localhost:3000
 La primera vez se crea la base y se carga el catálogo de ejemplo (12 productos). Sin `ADMIN_PASSWORD` y `TOKEN_SECRET` el panel (`/admin.html`) queda **desactivado**, no abierto.
 Las claves nunca van en el código ni en el repositorio (`.env` está en `.gitignore`).
 
+## Despliegue en Render
+
+La base SQLite guarda las cuentas y los pedidos. El disco del sistema de archivos de un servicio web de Render puede ser efímero: para no perder las cuentas al reiniciar o desplegar, agrega un **Persistent Disk** al servicio desde Render, con punto de montaje `/var/data`, y define la variable `DB_FILE=/var/data/lospits.db`. Mantén también un valor estable y secreto para `TOKEN_SECRET`; si lo cambias, las sesiones guardadas deberán iniciar sesión de nuevo. Sin un disco persistente, la base local puede reiniciarse y las cuentas registradas desaparecer.
+
 ## Con Docker
 ```bash
 docker build -t lospits .
