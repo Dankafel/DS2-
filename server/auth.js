@@ -62,7 +62,7 @@ function crearAuth({ usuario, clave, secreto, duracionMs = 2 * 60 * 60 * 1000, a
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
     try {
       const d = JSON.parse(Buffer.from(payload, 'base64url').toString());
-      return d.exp > ahora() ? d : null;
+      return d.rol !== 'cliente' && d.exp > ahora() ? d : null;
     } catch { return null; }
   }
   return { login, verificar, activo, crearSesionCliente, verificarSesionCliente };
