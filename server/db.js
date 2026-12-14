@@ -24,6 +24,13 @@ CREATE TABLE IF NOT EXISTS productos (
   imagen TEXT NOT NULL,
   proveedor_id INTEGER NOT NULL REFERENCES proveedores(id)
 );
+CREATE TABLE IF NOT EXISTS clientes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT NOT NULL,
+  email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+  password_hash TEXT NOT NULL,
+  creado TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS pedidos (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   codigo TEXT NOT NULL UNIQUE,
@@ -96,6 +103,20 @@ function crearRepositorio(db, ahora = () => new Date()) {
   const obtenerProducto = (id) => aProducto(db.prepare(SELECT_PRODUCTO + ' WHERE p.id = ?').get(id));
   const listarProveedores = () => db.prepare('SELECT id, nombre FROM proveedores ORDER BY nombre').all();
 
+  function crearCliente({ nombre, email, password_hash }) {
+    try {
+      const r = db.prepare('INSERT INTO clientes (nombre,email,password_hash,creado) VALUES (?,?,?,?)')
+        .run(nombre, email, password_hash, iso());
+      return { id: Number(r.lastInsertRowid), nombre, email };
+    } catch (e) {
+      if (String(e.message).includes('UNIQUE')) throw new ErrorNegocio('Ya existe una cuenta con ese correo. Inicia sesión.', 'CORREO_REGISTRADO', 409);
+      throw e;
+    }
+  }
+  const obtenerClientePorCorreo = (email) => db.prepare('SELECT id,nombre,email,password_hash FROM clientes WHERE email = ? COLLATE NOCASE').get(email) || null;
+  const listarPedidosCliente = (clienteId) => db.prepare('SELECT * FROM pedidos WHERE cliente_id = ? ORDER BY id DESC').all(clienteId)
+    .map((p) => ({ ...p, lineas: lineasDe(p.id) }));
+
   function actualizarProducto(id, cambios) {
     const p = obtenerProducto(id);
     if (!p) throw new ErrorNegocio('El producto no existe.', 'PRODUCTO_NO_EXISTE', 404);
@@ -111,7 +132,7 @@ function crearRepositorio(db, ahora = () => new Date()) {
   }
 
   /** Crea el pedido de forma atómica: si una línea falla, no se descuenta nada. */
-  function crearPedido({ cliente, contacto, lineas }) {
+  function crearPedido({ cliente, contacto, lineas, cliente_id = null }) {
     db.exec('BEGIN IMMEDIATE');
     try {
       let total = 0; let dias = 0;
@@ -187,7 +208,7 @@ function crearRepositorio(db, ahora = () => new Date()) {
 
   const baseViva = () => db.prepare('SELECT 1 AS ok').get().ok === 1;
 
-  return { listarProductos, obtenerProducto, listarProveedores, actualizarProducto, crearPedido, obtenerPedido, listarPedidos, cambiarEstado, metricas, baseViva };
+  return { listarProductos, obtenerProducto, listarProveedores, crearCliente, obtenerClientePorCorreo, listarPedidosCliente, actualizarProducto, crearPedido, obtenerPedido, listarPedidos, cambiarEstado, metricas, baseViva };
 }
 
 module.exports = { abrirBase, sembrar, crearRepositorio };
