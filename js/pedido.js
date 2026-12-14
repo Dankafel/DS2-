@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
   $('cuenta-salir').addEventListener('click', function () {
     clienteToken = null;
     try { localStorage.removeItem('lp_cliente_token'); localStorage.removeItem('lp_cliente'); } catch (e) {}
-    $('cuenta-pedidos').hidden = true; $('form-pedido').hidden = false; $('pedido-invitacion').hidden = false;
+    $('cuenta-pedidos').hidden = true; $('form-pedido').hidden = false; $('pedido-invitacion').hidden = false; $('pedido-ayuda').hidden = false;
   });
   cargarPedidosCuenta();
 
